@@ -1,0 +1,522 @@
+/* ============================================
+   LOGIN FORM
+   ============================================ */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 480px) {
+  .login-form { gap: 16px; }
+}
+
+/* ============================================
+   STATUS BAR (Online/Offline + Remote Logout)
+   ============================================ */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  gap: 8px;
+}
+
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.4s;
+  animation: badgePop 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.online-badge.online {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
+  box-shadow: 0 0 10px rgba(52,211,153,0.15);
+}
+
+.online-badge.offline {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  box-shadow: 0 0 10px rgba(239,68,68,0.15);
+  animation: offlinePulse 2s ease-in-out infinite;
+}
+
+@keyframes offlinePulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(239,68,68,0.15); }
+  50%       { box-shadow: 0 0 18px rgba(239,68,68,0.35); }
+}
+
+@keyframes badgePop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.remote-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(168, 85, 247, 0.08);
+  color: #c084fc;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+
+.remote-logout-btn:hover {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.55);
+  color: #e9d5ff;
+  box-shadow: 0 0 12px rgba(168,85,247,0.2);
+}
+
+/* ============================================
+   REMOTE LOGOUT NOTICE BANNER
+   ============================================ */
+
+.remote-logout-notice {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  color: #fbbf24;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+/* ============================================
+   ERROR BANNER (general form error)
+   ============================================ */
+
+.error-banner {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  color: #f87171;
+  text-align: center;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   SPLIT SIGNUP TRIGGER BUTTON
+   ============================================ */
+
+.signup-trigger {
+  background: none;
+  border: none;
+  color: #f472b6;
+  font-weight: 700;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+  font-family: inherit;
+}
+
+.signup-trigger:hover { color: #fbcfe8; }
+
+/* ============================================
+   SIGNUP DROPDOWN MENU
+   ============================================ */
+
+.signup-menu {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: menuDrop 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)     scale(1); }
+}
+
+.signup-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 14px;
+  text-decoration: none;
+  color: #f0e6ff;
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.signup-option::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(236,72,153,0.07), rgba(168,85,247,0.07));
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+.signup-option:hover {
+  border-color: rgba(244, 114, 182, 0.5);
+  background: rgba(236, 72, 153, 0.07);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(236,72,153,0.12);
+}
+
+.signup-option:hover::before { opacity: 1; }
+
+.signup-option-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(244,114,182,0.4));
+}
+
+.signup-option strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8f0ff;
+  margin-bottom: 2px;
+}
+
+.signup-option small {
+  display: block;
+  font-size: 0.75rem;
+  color: #9d6baa;
+}
+
+.signup-link {
+  color: #7c3aed;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.signup-link:hover {
+  color: #e91e8c;
+}
+
+/* ============================================
+   ACCOUNT TYPE PILLS (on Signup page)
+   ============================================ */
+
+.account-type-pills {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0.25rem;
+}
+
+.pill {
+  flex: 1;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  background: rgba(255,255,255,0.03);
+  color: #9d6baa;
+  transition: all 0.22s;
+}
+
+.pill:hover {
+  border-color: rgba(244,114,182,0.4);
+  color: #f0e6ff;
+}
+
+.pill-active {
+  background: linear-gradient(135deg, rgba(236,72,153,0.18), rgba(168,85,247,0.18));
+  border-color: rgba(244, 114, 182, 0.55);
+  color: #f472b6;
+  box-shadow: 0 0 16px rgba(236,72,153,0.15);
+}
+
+/* ============================================
+   SUBDOMAIN PREVIEW
+   ============================================ */
+
+.subdomain-preview {
+  position: absolute;
+  right: 12px;
+  font-size: 0.72rem;
+  color: #a855f7;
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   SUCCESS ICON WRAP
+   ============================================ */
+
+.success-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 0 30px rgba(52,211,153,0.2);
+  animation: successPop 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes successPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ============================================
+   PASSWORD CHECKLIST
+   ============================================ */
+
+.password-checklist {
+  list-style: none;
+  padding: 2px 0 4px 2px;
+  margin: -12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.password-checklist li {
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s;
+}
+
+.password-checklist li.valid  { color: #34d399; }
+.password-checklist li.invalid { color: #6b4f7a; }
+
+/* ============================================
+   EXISTING SHARED STYLES (kept from AuthLayout)
+   ============================================ */
+
+.form-group { margin-bottom: 0; }
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c084fc;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: #a855f7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-wrapper input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 12px;
+  padding: 0.78rem 1rem 0.78rem 2.75rem;
+  color: #f8f0ff;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+  outline: none;
+}
+
+.input-wrapper input::placeholder { color: #6b4f7a; }
+
+.input-wrapper input:focus {
+  border-color: rgba(236, 72, 153, 0.6);
+  background: rgba(236, 72, 153, 0.06);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12), 0 0 20px rgba(236, 72, 153, 0.08);
+}
+
+.input-wrapper input.error { border-color: rgba(239, 68, 68, 0.6); }
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #9d6baa;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover { color: #f472b6; }
+
+.error-text {
+  display: block;
+  font-size: 0.78rem;
+  color: #f87171;
+  margin-top: 0.35rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.88rem 1.5rem;
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s;
+  margin-top: 0.25rem;
+  text-decoration: none;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.submit-btn:hover:not(:disabled)::before { opacity: 1; }
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(236,72,153,0.5), 0 0 60px rgba(168,85,247,0.25);
+}
+
+.submit-btn:active:not(:disabled) { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toggle-auth {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: #7c5a8a;
+}
+
+.toggle-auth a {
+  color: #f472b6;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.toggle-auth a:hover { color: #fbcfe8; }
+
+.forgot-password {
+  text-align: right;
+  margin-top: -10px;
+}
+
+.forgot-password a {
+  font-size: 0.82rem;
+  color: #c084fc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-password a:hover { color: #e9d5ff; }
+
+.back-link {
+  font-size: 0.875rem;
+  color: #c084fc;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-link:hover { color: #e9d5ff; }
+
+.info-text {
+  font-size: 0.85rem;
+  color: #7c5a8a;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.success-container { text-align: center; padding: 0.5rem 0; }
+
+.success-text {
+  color: #f0e6ff;
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.success-note {
+  color: #9d6baa;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 480px) {
+  .status-bar { flex-wrap: wrap; }
+  .account-type-pills { flex-direction: column; }
+  .signup-menu { gap: 8px; }
+}
