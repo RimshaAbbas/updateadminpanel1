@@ -1,124 +1,79 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import Dashboard from '../pages/Dashboard'
-import EmployeeDashboard from '../pages/EmployeeDashboard'
-import IndividualDashboard from '../pages/IndividualDashboard'
 
 export default function RoleBasedRoute() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
-  const [userProfile, setUserProfile] = useState<any>(null)
 
   useEffect(() => {
-    const fetchUserRoleAndRoute = async () => {
+    const resolveRole = async () => {
       try {
-        // Get authenticated user
+        // 1. Get authenticated user
         const { data: { user }, error: authError } = await supabase.auth.getUser()
-        
+
         if (authError || !user) {
-          console.error('❌ Auth error:', authError)
-          navigate('/login')
+          console.error('❌ No authenticated user:', authError?.message)
+          navigate('/login', { replace: true })
           return
         }
 
-        console.log('✅ Authenticated user:', user.email)
+        console.log('✅ RoleBasedRoute user:', user.email)
 
-        // Fetch user profile with role from profiles table
-        const { data: profile, error: profileError } = await supabase
-          .from('user_profiles')
-          .select('role, account_type, name, email')
+        // 2. Fetch role from user_roles (matches your Supabase schema)
+        const { data: roleData, error: roleError } = await supabase
+          .from('user_roles')
+          .select('role')
           .eq('user_id', user.id)
           .single()
 
-        if (profileError) {
-          console.error('❌ Profile fetch error:', profileError)
-          console.log('⚠️ No profile found, creating one...')
-          
-          // Try to create profile if it doesn't exist
-          const { error: createError } = await supabase
-            .from('user_profiles')
-            .upsert([{
-              user_id: user.id,
-              name: user.user_metadata?.full_name || 'User',
-              email: user.email,
-              role: 'viewer',
-              account_type: 'individual',
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            }])
-          
-          if (createError) {
-            console.error('❌ Failed to create profile:', createError)
-            navigate('/login')
-            return
-          }
-          
-          // Retry fetching profile
-          const { data: retryProfile } = await supabase
-            .from('user_profiles')
-            .select('role, account_type, name, email')
-            .eq('user_id', user.id)
-            .single()
-          
-          if (retryProfile) {
-            setUserProfile(retryProfile)
-          }
-        } else {
-          setUserProfile(profile)
-        }
+        console.log('📦 user_roles result:', roleData, '| error:', roleError?.message)
 
-        setLoading(false)
+        // 3. Fallback to localStorage if DB query fails
+        const role = roleData?.role || localStorage.getItem('userRole') || 'individual'
+        console.log('✅ Resolved role:', role)
+
+        // 4. Redirect to correct dashboard
+        if (role === 'employee') {
+          navigate('/employee/dashboard', { replace: true })
+        } else if (role === 'admin' || role === 'super_admin') {
+          navigate('/admin/dashboard', { replace: true })
+        } else {
+          // individual or any other role
+          navigate('/dashboard', { replace: true })
+        }
       } catch (error) {
-        console.error('❌ Error in role-based routing:', error)
+        console.error('❌ RoleBasedRoute error:', error)
+        navigate('/login', { replace: true })
+      } finally {
         setLoading(false)
       }
     }
 
-    fetchUserRoleAndRoute()
+    resolveRole()
   }, [navigate])
 
-  useEffect(() => {
-    if (!loading && userProfile) {
-      console.log('👤 User profile loaded:', userProfile)
-      
-      // Route based on account type and role
-      if (userProfile.account_type === 'employee') {
-        console.log('🔄 Redirecting employee to dashboard...')
-        navigate('/employee/dashboard')
-      } else if (userProfile.account_type === 'individual') {
-        console.log('🔄 Redirecting individual to dashboard...')
-        navigate('/individual/dashboard')
-      } else if (userProfile.role === 'admin' || userProfile.role === 'super_admin') {
-        console.log('🔄 Redirecting admin to dashboard...')
-        navigate('/org/admin/dashboard')
-      } else {
-        console.log('🔄 Redirecting to default dashboard...')
-        // Show regular dashboard for other roles
-      }
-    }
-  }, [loading, userProfile, navigate])
-
-  if (loading) {
-    return (
-      <div className="role-based-loading">
-        <div className="loading-spinner"></div>
-        <p>Loading your workspace...</p>
-      </div>
-    )
-  }
-
-  // Show appropriate dashboard based on profile
-  if (userProfile) {
-    if (userProfile.account_type === 'employee') {
-      return <EmployeeDashboard />
-    } else if (userProfile.account_type === 'individual') {
-      return <IndividualDashboard />
-    } else if (userProfile.role === 'admin' || userProfile.role === 'super_admin') {
-      return <Dashboard />
-    }
-  }
-
-  // Fallback to regular dashboard
-  return <Dashboard />
+  // Just a spinner — this component only redirects, never stays rendered
+  return (
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '100vh',
+      background: '#0a0f1e',
+      color: '#94a3b8',
+      gap: '16px',
+    }}>
+      <div style={{
+        width: '40px',
+        height: '40px',
+        border: '3px solid #1e2d45',
+        borderTop: '3px solid #ec4899',
+        borderRadius: '50%',
+        animation: 'spin 1s linear infinite',
+      }} />
+      <p style={{ fontFamily: 'monospace', fontSize: '14px' }}>Loading your workspace...</p>
+    </div>
+  )
 }

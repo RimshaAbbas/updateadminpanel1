@@ -338,14 +338,17 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: 12px;
 }
 
 .input-icon {
-  position: absolute;
-  left: 14px;
   color: #a855f7;
-  pointer-events: none;
-  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
 }
 
 .input-wrapper input {
@@ -353,7 +356,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(244, 114, 182, 0.2);
   border-radius: 12px;
-  padding: 0.78rem 1rem 0.78rem 2.75rem;
+  padding: 0.78rem 1rem;
   color: #f8f0ff;
   font-size: 0.95rem;
   transition: all 0.25s;
@@ -371,8 +374,6 @@
 .input-wrapper input.error { border-color: rgba(239, 68, 68, 0.6); }
 
 .toggle-password {
-  position: absolute;
-  right: 12px;
   background: none;
   border: none;
   color: #9d6baa;
@@ -381,6 +382,7 @@
   display: flex;
   align-items: center;
   transition: color 0.2s;
+  flex-shrink: 0;
 }
 
 .toggle-password:hover { color: #f472b6; }

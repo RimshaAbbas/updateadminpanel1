@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import {
-  Mail, Lock, Eye, EyeOff, User, Building2, Globe,
+  Mail, Lock, Eye, EyeOff, User, Building2, Camera,
   ArrowRight, Check, X, AlertCircle,
 } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout'
@@ -22,10 +22,9 @@ const checks = [
 export default function Signup({ setIsAuthenticated }: SignupProps) {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
-  const type = searchParams.get('type') === 'organization' ? 'organization' : searchParams.get('type') === 'employee' ? 'employee' : 'individual'
+  const type = searchParams.get('type') === 'employee' ? 'employee' : 'individual'
 
   const [indForm, setIndForm] = useState({ name: '', email: '', password: '', confirm: '' })
-  const [orgForm, setOrgForm] = useState({ orgName: '', subdomain: '', adminName: '', email: '', password: '', confirm: '' })
   const [empForm, setEmpForm] = useState({ name: '', email: '', password: '', confirm: '', department: '', role: '' })
   const [errors, setErrors]             = useState<Record<string, string>>({})
   const [showPassword, setShowPassword] = useState(false)
@@ -33,6 +32,15 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
   const [isLoading, setIsLoading]       = useState(false)
   const [success, setSuccess]           = useState(false)
   const [dbError, setDbError]           = useState<string | null>(null)
+  
+  // Face verification states
+  const [showInstructionModal, setShowInstructionModal] = useState(false)
+  const [showCameraModal, setShowCameraModal] = useState(false)
+  const [cameraStep, setCameraStep] = useState<'front' | 'right' | 'left' | null>(null)
+  const [capturedImages, setCapturedImages] = useState<{ front: string | null, right: string | null, left: string | null }>({ front: null, right: null, left: null })
+  const [videoStream, setVideoStream] = useState<MediaStream | null>(null)
+  const [cameraError, setCameraError] = useState<string | null>(null)
+  const [directionError, setDirectionError] = useState<string | null>(null)
 
   const validate = () => {
     const e: Record<string, string> = {}
@@ -52,18 +60,190 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
       if (empForm.confirm !== empForm.password) e.confirm = 'Passwords do not match'
       if (!empForm.department.trim()) e.department = 'Department is required'
       if (!empForm.role.trim())      e.role      = 'Role is required'
-    } else {
-      if (!orgForm.orgName.trim())   e.orgName   = 'Organization name is required'
-      if (!orgForm.subdomain.trim()) e.subdomain = 'Subdomain is required'
-      else if (!/^[a-z0-9-]+$/.test(orgForm.subdomain)) e.subdomain = 'Lowercase, numbers, hyphens only'
-      if (!orgForm.adminName.trim()) e.adminName = 'Admin full name is required'
-      if (!orgForm.email.trim())     e.email     = 'Email is required'
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(orgForm.email)) e.email = 'Invalid email'
-      if (!orgForm.password)         e.password  = 'Password is required'
-      else if (orgForm.password.length < 8) e.password = 'Min 8 characters'
-      if (orgForm.confirm !== orgForm.password) e.confirm = 'Passwords do not match'
+      if (!capturedImages.front || !capturedImages.right || !capturedImages.left) e.faceVerification = 'Face verification required'
     }
     return e
+  }
+
+  // Camera functions
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+      setVideoStream(stream)
+      setCameraError(null)
+    } catch (err) {
+      setCameraError('Unable to access camera. Please allow camera permissions.')
+      console.error('Camera error:', err)
+    }
+  }
+
+  const stopCamera = () => {
+    if (videoStream) {
+      videoStream.getTracks().forEach(track => track.stop())
+      setVideoStream(null)
+    }
+  }
+
+  const captureImage = () => {
+    // Clear any previous errors
+    setCameraError(null)
+    setDirectionError(null)
+    
+    const video = document.getElementById('camera-video') as HTMLVideoElement
+    
+    if (!video || !videoStream) {
+      setCameraError('Camera not ready. Please wait for the camera to load.')
+      return
+    }
+    
+    if (video.videoWidth === 0 || video.videoHeight === 0) {
+      setCameraError('Camera not initialized. Please try again.')
+      return
+    }
+    
+    const canvas = document.createElement('canvas')
+    canvas.width = video.videoWidth
+    canvas.height = video.videoHeight
+    const ctx = canvas.getContext('2d')
+    
+    if (!ctx) {
+      setCameraError('Failed to capture image. Please try again.')
+      return
+    }
+    
+    ctx?.drawImage(video, 0, 0)
+    
+    // Improved face position detection using pixel analysis
+    let imageData
+    try {
+      imageData = ctx?.getImageData(0, 0, canvas.width, canvas.height)
+    } catch (err) {
+      setCameraError('Failed to analyze image. Please try again.')
+      console.error('getImageData error:', err)
+      return
+    }
+    let leftBrightness = 0
+    let rightBrightness = 0
+    let centerBrightness = 0
+    let leftCount = 0
+    let rightCount = 0
+    let centerCount = 0
+    
+    if (imageData) {
+      const data = imageData.data
+      const width = canvas.width
+      const height = canvas.height
+      
+      // Analyze left, center, and right regions with better sampling
+      // Focus on the center 60% of the image vertically (where face typically is)
+      const startY = Math.floor(height * 0.2)
+      const endY = Math.floor(height * 0.8)
+      
+      for (let y = startY; y < endY; y++) {
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4
+          const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3
+          
+          // Only count pixels that are bright enough (skin tones, etc.)
+          if (brightness > 50) {
+            if (x < width / 3) {
+              leftBrightness += brightness
+              leftCount++
+            } else if (x > (2 * width) / 3) {
+              rightBrightness += brightness
+              rightCount++
+            } else {
+              centerBrightness += brightness
+              centerCount++
+            }
+          }
+        }
+      }
+    }
+    
+    // Calculate average brightness for each region
+    const leftAvg = leftCount > 0 ? leftBrightness / leftCount : 0
+    const rightAvg = rightCount > 0 ? rightBrightness / rightCount : 0
+    const centerAvg = centerCount > 0 ? centerBrightness / centerCount : 0
+    
+    // Validate face direction based on current step with better thresholds
+    const threshold = 15 // Minimum difference to detect direction
+    
+    if (cameraStep === 'front') {
+      // For front face, center should be brightest and balanced with sides
+      if (centerAvg < leftAvg - threshold || centerAvg < rightAvg - threshold) {
+        setDirectionError('Please face the camera directly. Your face should be centered.')
+        return
+      }
+      if (Math.abs(leftAvg - rightAvg) > threshold * 2) {
+        setDirectionError('Please center your face. It appears to be tilted to one side.')
+        return
+      }
+    } else if (cameraStep === 'right') {
+      // For right profile, right side should be brighter than left
+      if (rightAvg < leftAvg + threshold) {
+        setDirectionError('Please turn your head to the RIGHT. You are currently facing left or center.')
+        return
+      }
+    } else if (cameraStep === 'left') {
+      // For left profile, left side should be brighter than right
+      if (leftAvg < rightAvg + threshold) {
+        setDirectionError('Please turn your head to the LEFT. You are currently facing right or center.')
+        return
+      }
+    }
+    
+    setDirectionError(null)
+    let capturedData
+    try {
+      capturedData = canvas.toDataURL('image/jpeg')
+    } catch (err) {
+      setCameraError('Failed to save image. Please try again.')
+      console.error('toDataURL error:', err)
+      return
+    }
+    
+    if (cameraStep === 'front') {
+      setCapturedImages(prev => ({ ...prev, front: capturedData }))
+      setCameraStep('right')
+    } else if (cameraStep === 'right') {
+      setCapturedImages(prev => ({ ...prev, right: capturedData }))
+      setCameraStep('left')
+    } else if (cameraStep === 'left') {
+      setCapturedImages(prev => ({ ...prev, left: capturedData }))
+      stopCamera()
+      setShowCameraModal(false)
+      setCameraStep(null)
+    }
+  }
+
+  const handleStartFaceVerification = () => {
+    setShowInstructionModal(true)
+  }
+
+  const handleAgreeInstructions = () => {
+    setShowInstructionModal(false)
+    setShowCameraModal(true)
+    setCameraStep('front')
+    startCamera()
+  }
+
+  const handleRetake = () => {
+    if (cameraStep === 'front') {
+      setCapturedImages(prev => ({ ...prev, front: null }))
+    } else if (cameraStep === 'right') {
+      setCapturedImages(prev => ({ ...prev, right: null }))
+      setCameraStep('front')
+    } else if (cameraStep === 'left') {
+      setCapturedImages(prev => ({ ...prev, left: null }))
+      setCameraStep('right')
+    }
+  }
+
+  const handleCloseCamera = () => {
+    stopCamera()
+    setShowCameraModal(false)
+    setCameraStep(null)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -76,9 +256,9 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
     setIsLoading(true)
 
     try {
-      const email    = type === 'individual' ? indForm.email    : type === 'employee' ? empForm.email : orgForm.email
-      const password = type === 'individual' ? indForm.password : type === 'employee' ? empForm.password : orgForm.password
-      const name     = type === 'individual' ? indForm.name     : type === 'employee' ? empForm.name : orgForm.adminName
+      const email    = type === 'individual' ? indForm.email : empForm.email
+      const password = type === 'individual' ? indForm.password : empForm.password
+      const name     = type === 'individual' ? indForm.name : empForm.name
 
       // ── STEP 1: Create Supabase Auth account ─────────────────────────────
       console.log('🔍 SIGNUP DEBUG - Starting signup for:', { email, type, name })
@@ -90,8 +270,6 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
           data: {
             full_name:    name,
             account_type: type,
-            org_name:     type === 'organization' ? orgForm.orgName   : undefined,
-            subdomain:    type === 'organization' ? orgForm.subdomain : undefined,
             department: type === 'employee' ? empForm.department : undefined,
             role: type === 'employee' ? empForm.role : undefined,
           },
@@ -157,8 +335,6 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
         email,
         role:         assignedRole,
         account_type: finalAccountType,
-        org_name:     finalAccountType === 'organization' ? orgForm.orgName   : undefined,
-        subdomain:    finalAccountType === 'organization' ? orgForm.subdomain : undefined,
       }
       
       console.log('🔍 SIGNUP DEBUG - Profile data to save:', profileData)
@@ -232,15 +408,12 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
   // ── Signup form ───────────────────────────────────────────────────────────
   return (
     <AuthLayout
-      title={type === 'individual' ? 'Create Account' : type === 'employee' ? 'Join as Employee' : 'Create Organization'}
-      subtitle={type === 'individual' ? "Join us today — it's free" : type === 'employee' ? 'Join your team as an employee' : 'Set up your team workspace'}
+      title={type === 'individual' ? 'Create Account' : 'Join as Employee'}
+      subtitle={type === 'individual' ? "Join us today — it's free" : 'Join your team as an employee'}
     >
       <div className="account-type-pills">
         <Link to="/signup?type=individual"   className={`pill ${type === 'individual'   ? 'pill-active' : ''}`}>
           👤 Individual
-        </Link>
-        <Link to="/signup?type=organization" className={`pill ${type === 'organization' ? 'pill-active' : ''}`}>
-          🏢 Organization
         </Link>
         <Link to="/signup?type=employee" className={`pill ${type === 'employee' ? 'pill-active' : ''}`}>
           👷 Employee
@@ -290,47 +463,6 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
           </Field>
         </>)}
 
-        {/* ORGANIZATION FORM */}
-        {type === 'organization' && (<>
-          <Field label="Organization Name" icon={<Building2 size={20} />} error={errors.orgName}>
-            <input type="text" value={orgForm.orgName} placeholder="Acme Corp"
-              className={errors.orgName ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, orgName: e.target.value })); setErrors(p => ({ ...p, orgName: '' })) }} />
-          </Field>
-
-          <Field label="Subdomain" icon={<Globe size={20} />} error={errors.subdomain}>
-            <input type="text" value={orgForm.subdomain} placeholder="acme"
-              className={errors.subdomain ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, subdomain: e.target.value.toLowerCase() })); setErrors(p => ({ ...p, subdomain: '' })) }} />
-            {orgForm.subdomain && <span className="subdomain-preview">{orgForm.subdomain}.yourapp.com</span>}
-          </Field>
-
-          <Field label="Admin Full Name" icon={<User size={20} />} error={errors.adminName}>
-            <input type="text" value={orgForm.adminName} placeholder="John Smith"
-              className={errors.adminName ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, adminName: e.target.value })); setErrors(p => ({ ...p, adminName: '' })) }} />
-          </Field>
-
-          <Field label="Admin Email" icon={<Mail size={20} />} error={errors.email}>
-            <input type="email" value={orgForm.email} placeholder="admin@acme.com"
-              className={errors.email ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, email: e.target.value })); setErrors(p => ({ ...p, email: '' })) }} />
-          </Field>
-
-          <Field label="Password" icon={<Lock size={20} />} error={errors.password} toggle={<ToggleBtn show={showPassword} onClick={() => setShowPassword(p => !p)} />}>
-            <input type={showPassword ? 'text' : 'password'} value={orgForm.password}
-              placeholder="•••••" className={errors.password ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, password: e.target.value })); setErrors(p => ({ ...p, password: '' })) }} />
-          </Field>
-
-          <PasswordChecklist password={orgForm.password} />
-
-          <Field label="Confirm Password" icon={<Lock size={20} />} error={errors.confirm} toggle={<ToggleBtn show={showConfirm} onClick={() => setShowConfirm(p => !p)} />}>
-            <input type={showConfirm ? 'text' : 'password'} value={orgForm.confirm}
-              placeholder="••••••" className={errors.confirm ? 'error' : ''}
-              onChange={e => { setOrgForm(p => ({ ...p, confirm: e.target.value })); setErrors(p => ({ ...p, confirm: '' })) }} />
-          </Field>
-        </>)}
         
         {/* EMPLOYEE FORM */}
         {type === 'employee' && (<>
@@ -378,6 +510,93 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
               className={errors.role ? 'error' : ''}
               onChange={e => { setEmpForm(p => ({ ...p, role: e.target.value })); setErrors(p => ({ ...p, role: '' })) }} />
           </Field>
+
+          {/* Face Verification Section */}
+          <div style={{ 
+            marginTop: '20px', 
+            padding: '16px', 
+            border: '1px solid rgba(244, 114, 182, 0.3)', 
+            borderRadius: '12px', 
+            background: 'rgba(255, 255, 255, 0.04)',
+            backdropFilter: 'blur(10px)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ 
+                  width: '40px', 
+                  height: '40px', 
+                  borderRadius: '50%', 
+                  background: 'linear-gradient(135deg, #ec4899, #a855f7)', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  boxShadow: '0 4px 15px rgba(236, 72, 153, 0.3)'
+                }}>
+                  <Camera size={20} style={{ color: 'white' }} />
+                </div>
+                <div>
+                  <span style={{ fontWeight: '600', color: '#f0e6ff', display: 'block' }}>Face Verification</span>
+                  <span style={{ fontSize: '12px', color: '#a78bbd' }}>Required for employee signup</span>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                {capturedImages.front && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#34d399', fontWeight: '500' }}>
+                    <Check size={14} /> Front
+                  </div>
+                )}
+                {capturedImages.right && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#34d399', fontWeight: '500' }}>
+                    <Check size={14} /> Right
+                  </div>
+                )}
+                {capturedImages.left && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#34d399', fontWeight: '500' }}>
+                    <Check size={14} /> Left
+                  </div>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleStartFaceVerification}
+              style={{
+                width: '100%',
+                padding: '12px',
+                borderRadius: '8px',
+                border: 'none',
+                background: capturedImages.front && capturedImages.right && capturedImages.left 
+                  ? 'linear-gradient(135deg, #10b981, #059669)' 
+                  : 'linear-gradient(135deg, #ec4899, #a855f7, #6366f1)',
+                color: 'white',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '10px',
+                transition: 'all 0.2s ease',
+                boxShadow: '0 4px 15px rgba(236, 72, 153, 0.3)'
+              }}
+            >
+              <Camera size={18} />
+              {capturedImages.front && capturedImages.right && capturedImages.left ? '✓ Complete - Retake Photos' : 'Start Face Verification'}
+            </button>
+            {errors.faceVerification && (
+              <div style={{ 
+                color: '#f87171', 
+                fontSize: '12px', 
+                marginTop: '8px', 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: '4px' 
+              }}>
+                <AlertCircle size={14} />
+                {errors.faceVerification}
+              </div>
+            )}
+          </div>
         </>)}
 
         <button type="submit" disabled={isLoading} className="submit-btn">
@@ -390,6 +609,259 @@ export default function Signup({ setIsAuthenticated }: SignupProps) {
       <div className="toggle-auth">
         Already have an account? <Link to="/login">Sign in</Link>
       </div>
+
+      {/* Instruction Modal */}
+      {showInstructionModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.7)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000
+        }}>
+          <div style={{
+            background: 'white',
+            borderRadius: '16px',
+            padding: '32px',
+            width: '90%',
+            maxWidth: '500px',
+            boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+              <Camera size={32} style={{ color: '#6366f1' }} />
+              <h2 style={{ margin: 0, color: '#1f2937', fontSize: '24px' }}>Face Verification</h2>
+            </div>
+            <div style={{ marginBottom: '24px', color: '#4b5563', lineHeight: '1.6' }}>
+              <p style={{ margin: '0 0 12px 0', fontWeight: '600', color: '#1f2937' }}>Please follow these instructions:</p>
+              <ul style={{ margin: 0, paddingLeft: '20px' }}>
+                <li>No glasses</li>
+                <li>No mask</li>
+                <li>No uploaded photos</li>
+                <li>Please take a live photo in good lighting with your face clearly visible</li>
+              </ul>
+            </div>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <button
+                onClick={() => setShowInstructionModal(false)}
+                style={{
+                  padding: '12px 24px',
+                  borderRadius: '8px',
+                  border: '1px solid #d1d5db',
+                  background: 'white',
+                  color: '#374151',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: '500'
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleAgreeInstructions}
+                style={{
+                  padding: '12px 24px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: '#6366f1',
+                  color: 'white',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: '600'
+                }}
+              >
+                I Agree
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Camera Modal */}
+      {showCameraModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.9)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000
+        }}>
+          <div style={{
+            background: '#1f2937',
+            borderRadius: '16px',
+            padding: '24px',
+            width: '90%',
+            maxWidth: '600px',
+            boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <h3 style={{ margin: 0, color: 'white', fontSize: '20px' }}>
+                {cameraStep === 'front' && '📷 Face front'}
+                {cameraStep === 'right' && '📷 Turn right'}
+                {cameraStep === 'left' && '📷 Turn left'}
+              </h3>
+              <button
+                onClick={handleCloseCamera}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'white',
+                  cursor: 'pointer',
+                  padding: '8px'
+                }}
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            {cameraError && (
+              <div style={{
+                background: '#ef4444',
+                color: 'white',
+                padding: '12px',
+                borderRadius: '8px',
+                marginBottom: '16px',
+                fontSize: '14px'
+              }}>
+                {cameraError}
+              </div>
+            )}
+
+            {directionError && (
+              <div style={{
+                background: '#f59e0b',
+                color: 'white',
+                padding: '12px',
+                borderRadius: '8px',
+                marginBottom: '16px',
+                fontSize: '14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}>
+                <AlertCircle size={16} />
+                {directionError}
+              </div>
+            )}
+
+            <div style={{
+              position: 'relative',
+              background: '#000',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              marginBottom: '16px',
+              aspectRatio: '4/3'
+            }}>
+              {videoStream && (
+                <video
+                  id="camera-video"
+                  autoPlay
+                  playsInline
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover'
+                  }}
+                />
+              )}
+              {!videoStream && (
+                <div style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#9ca3af'
+                }}>
+                  Loading camera...
+                </div>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+              <button
+                onClick={handleRetake}
+                style={{
+                  padding: '12px 24px',
+                  borderRadius: '8px',
+                  border: '1px solid #4b5563',
+                  background: 'transparent',
+                  color: 'white',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: '500'
+                }}
+              >
+                Retake
+              </button>
+              <button
+                onClick={captureImage}
+                disabled={!videoStream}
+                style={{
+                  padding: '12px 32px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: '#6366f1',
+                  color: 'white',
+                  cursor: videoStream ? 'pointer' : 'not-allowed',
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  opacity: videoStream ? 1 : 0.5
+                }}
+              >
+                Capture
+              </button>
+            </div>
+
+            <div style={{ marginTop: '20px', display: 'flex', gap: '16px', justifyContent: 'center', alignItems: 'center' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                <div style={{
+                  width: '16px',
+                  height: '16px',
+                  borderRadius: '50%',
+                  background: cameraStep === 'front' ? '#ec4899' : '#4b5563',
+                  boxShadow: cameraStep === 'front' ? '0 0 12px rgba(236,72,153,0.6)' : 'none'
+                }} />
+                <span style={{ fontSize: '11px', color: cameraStep === 'front' ? '#ec4899' : '#6b7280', fontWeight: '600' }}>FRONT</span>
+              </div>
+              <div style={{ width: '20px', height: '2px', background: '#374151' }} />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                <div style={{
+                  width: '16px',
+                  height: '16px',
+                  borderRadius: '50%',
+                  background: cameraStep === 'right' ? '#a855f7' : '#4b5563',
+                  boxShadow: cameraStep === 'right' ? '0 0 12px rgba(168,85,247,0.6)' : 'none'
+                }} />
+                <span style={{ fontSize: '11px', color: cameraStep === 'right' ? '#a855f7' : '#6b7280', fontWeight: '600' }}>RIGHT</span>
+              </div>
+              <div style={{ width: '20px', height: '2px', background: '#374151' }} />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                <div style={{
+                  width: '16px',
+                  height: '16px',
+                  borderRadius: '50%',
+                  background: cameraStep === 'left' ? '#3b82f6' : '#4b5563',
+                  boxShadow: cameraStep === 'left' ? '0 0 12px rgba(59,130,246,0.6)' : 'none'
+                }} />
+                <span style={{ fontSize: '11px', color: cameraStep === 'left' ? '#3b82f6' : '#6b7280', fontWeight: '600' }}>LEFT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </AuthLayout>
   )
 }

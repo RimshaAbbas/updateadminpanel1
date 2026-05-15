@@ -1,8 +1,329 @@
-/* Projects Management Styles */
+/* Projects Module Animations and Styles */
+
+/* ====== KEYFRAME ANIMATIONS ====== */
+
+/* Main container entrance animation */
+@keyframes projectsContainerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Page header slide down animation */
+@keyframes projectHeaderSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stats card entrance with stagger */
+@keyframes statCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stats card hover lift */
+@keyframes statCardHover {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+/* Filter button entrance */
+@keyframes filterButtonSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Filter button active state */
+@keyframes filterActiveGlow {
+  0%, 100% {
+    background: rgba(124,58,237,0.5);
+    box-shadow: 0 0 12px rgba(124,58,237,0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(124,58,237,0.5);
+  }
+}
+
+/* Project card entrance */
+@keyframes projectCardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Project card hover effect */
+@keyframes projectCardHoverLift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(4px);
+  }
+}
+
+/* Project card selection glow */
+@keyframes projectCardSelected {
+  from {
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.07);
+  }
+  to {
+    background: rgba(124,58,237,0.08);
+    border-color: rgba(167,139,250,0.35);
+  }
+}
+
+/* Progress bar fill animation */
+@keyframes progressBarFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--progress-percentage);
+  }
+}
+
+/* Pulse animation for active progress bar */
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Detail panel slide in from right */
+@keyframes detailPanelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tab button entrance */
+@keyframes tabButtonEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab button active animation */
+@keyframes tabButtonActive {
+  from {
+    background: transparent;
+    border-bottom: 2px solid transparent;
+  }
+  to {
+    background: rgba(124,58,237,0.2);
+    border-bottom: 2px solid #a78bfa;
+  }
+}
+
+/* Task item entrance */
+@keyframes taskItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Task checkbox animation */
+@keyframes taskCheckboxClick {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Task strikethrough animation */
+@keyframes taskStrikethrough {
+  from {
+    text-decoration: none;
+    color: #e2e0f0;
+  }
+  to {
+    text-decoration: line-through;
+    color: #4d4c65;
+  }
+}
+
+/* Milestone timeline dot animation */
+@keyframes milestoneDotsSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Team member card entrance */
+@keyframes teamMemberEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Team avatar hover scale */
+@keyframes avatarHoverScale {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* Activity item entrance */
+@keyframes activityItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Activity icon pulse */
+@keyframes activityIconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* File item entrance */
+@keyframes fileItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal entrance animation */
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContentSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Status badge pulse */
+@keyframes statusBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Empty state animation */
+@keyframes emptyStateSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Background pulse animation */
+@keyframes backgroundPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* ====== COMPONENT STYLES ====== */
+
 .projects-container {
   padding: 20px;
   min-height: 100vh;
   background: #0a0a0f;
+  animation: projectsContainerFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* 3D Background Integration */
@@ -37,6 +358,7 @@
   text-align: center;
   margin-bottom: 30px;
   color: #ffffff;
+  animation: projectHeaderSlideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .projects-header h1 {

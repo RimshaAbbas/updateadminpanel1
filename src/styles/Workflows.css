@@ -1,3 +1,105 @@
+/* Employee Profile Additional Styles */
+.profile-bio {
+  color: #a78bbd;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(236, 72, 153, 0.1);
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.certification-card {
+  background: linear-gradient(145deg, rgba(30, 15, 45, 0.8), rgba(20, 10, 40, 0.6));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.certification-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(236, 72, 153, 0.4);
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.15);
+}
+
+.certification-name {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.certification-expiry {
+  font-size: 0.85rem;
+  color: #a78bbd;
+}
+
+.social-links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(168, 85, 247, 0.15));
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  border-radius: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(168, 85, 247, 0.25));
+  border-color: rgba(236, 72, 153, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+}
+
+.no-data {
+  color: #6b7280;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Form textarea styling */
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 12px;
+  padding: 0.78rem 1rem;
+  color: #f8f0ff;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+  outline: none;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  resize: vertical;
+}
+
+.form-group textarea:focus {
+  border-color: rgba(236, 72, 153, 0.6);
+  background: rgba(236, 72, 153, 0.06);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12), 0 0 20px rgba(236, 72, 153, 0.08);
+}
+
+.form-group textarea::placeholder {
+  color: #6b4f7a;
+}
+
 /* CLICKTAKETECH Workflows Page Styles */
 .clicktake-workflows {
   display: flex;

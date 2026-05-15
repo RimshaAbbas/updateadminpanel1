@@ -37,6 +37,40 @@ export interface OrgSettings {
   workflowLowPriorityColor: string
   workflowUrgentPriorityColor: string
   workflowPageBackgroundColor: string
+  // Typography settings
+  typography: {
+    fontFamily: string
+    fontSize: {
+      base: string
+      h1: string
+      h2: string
+      h3: string
+      h4: string
+      small: string
+    }
+    fontWeight: {
+      normal: string
+      medium: string
+      bold: string
+    }
+  }
+  // Theme colors for dark theme
+  themeColors: {
+    primary: string
+    secondary: string
+    background: string
+    text: string
+    accent: string
+    surface: string
+    border: string
+    purple: string
+    lightBlue: string
+    textPrimary: string
+    success: string
+    warning: string
+    error: string
+    gray: string
+  }
 }
 
 export const DEFAULT_SETTINGS: OrgSettings = {
@@ -72,6 +106,40 @@ export const DEFAULT_SETTINGS: OrgSettings = {
   workflowLowPriorityColor: '#22c55e',
   workflowUrgentPriorityColor: '#dc2626',
   workflowPageBackgroundColor: '#0a0f1e',
+  // Typography settings
+  typography: {
+    fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+    fontSize: {
+      base: '16px',
+      h1: '32px',
+      h2: '24px',
+      h3: '20px',
+      h4: '18px',
+      small: '14px',
+    },
+    fontWeight: {
+      normal: '400',
+      medium: '500',
+      bold: '700',
+    },
+  },
+  // Theme colors for dark theme
+  themeColors: {
+    primary: '#0B0E27',
+    secondary: '#1B1F3B',
+    background: '#0B0E27',
+    text: '#E0E0E0',
+    accent: '#FF6B9D',
+    surface: '#1B1F3B',
+    border: '#9D4EDD',
+    purple: '#9D4EDD',
+    lightBlue: '#3A86FF',
+    textPrimary: '#FFFFFF',
+    success: '#00D084',
+    warning: '#FFB703',
+    error: '#FF6B6B',
+    gray: '#6C757D',
+  },
 }
 
 interface SettingsContextValue {

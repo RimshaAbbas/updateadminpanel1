@@ -12,6 +12,13 @@ export interface ThemeConfig {
   accent: string;
   surface: string;
   border: string;
+  purple: string;
+  lightBlue: string;
+  textPrimary: string;
+  success: string;
+  warning: string;
+  error: string;
+  gray: string;
 }
 
 export interface LogoConfig {
@@ -73,13 +80,20 @@ export interface SettingsConfig {
 // Main settings export
 export const settings: SettingsConfig = {
   theme: {
-    primary: '#3b82f6',      // Blue-500
-    secondary: '#64748b',    // Slate-500
-    background: '#ffffff',   // White
-    text: '#1e293b',         // Slate-800
-    accent: '#f59e0b',       // Amber-500
-    surface: '#f8fafc',      // Slate-50
-    border: '#e2e8f0',       // Slate-200
+    primary: '#0B0E27',      // Primary Dark - main background
+    secondary: '#1B1F3B',    // Card Dark - card backgrounds
+    background: '#0B0E27',   // Primary Dark - main background
+    text: '#E0E0E0',         // Text Light - body text
+    accent: '#FF6B9D',       // Pink Accent - primary CTA, highlights
+    surface: '#1B1F3B',      // Card Dark - card backgrounds
+    border: '#9D4EDD',       // Purple Accent - secondary accents, borders
+    purple: '#9D4EDD',       // Purple Accent
+    lightBlue: '#3A86FF',    // Light Blue - information, metrics
+    textPrimary: '#FFFFFF',  // Text Primary - headings
+    success: '#00D084',      // Success - green status
+    warning: '#FFB703',      // Warning - amber status
+    error: '#FF6B6B',        // Error - red status
+    gray: '#6C757D',         // Gray - neutral, meta text
   },
   
   logo: {

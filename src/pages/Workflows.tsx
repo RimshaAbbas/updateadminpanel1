@@ -233,21 +233,21 @@ export default function Workflows() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return '#10b981'
-      case 'assigned': return '#3b82f6'
-      case 'pending': return '#f59e0b'
-      case 'upcoming': return '#e91e8c'
-      default: return '#6b7280'
+      case 'completed': return settings.workflowCompletedColor || '#10b981'
+      case 'assigned': return settings.workflowAssignedColor || settings.primaryColor
+      case 'pending': return settings.workflowPendingColor || settings.accentColor
+      case 'upcoming': return settings.workflowUpcomingColor || settings.secondaryColor
+      default: return '#64748b'
     }
   }
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'urgent': return '#ef4444'
-      case 'high': return '#f59e0b'
-      case 'medium': return '#fbbf24'
-      case 'low': return '#6b7280'
-      default: return '#6b7280'
+      case 'urgent': return settings.workflowUrgentPriorityColor || '#ef4444'
+      case 'high': return settings.workflowHighPriorityColor || settings.accentColor
+      case 'medium': return settings.workflowMediumPriorityColor || '#fbbf24'
+      case 'low': return settings.workflowLowPriorityColor || '#64748b'
+      default: return '#64748b'
     }
   }
 
@@ -338,7 +338,7 @@ export default function Workflows() {
           <div 
             className={`stat-card ${activeStatCard === 'all' ? 'active' : ''}`}
             onClick={() => setActiveStatCard('all')}
-            style={{ '--accent-color': '#7c3aed' } as React.CSSProperties}
+            style={{ '--accent-color': settings.primaryColor } as React.CSSProperties}
           >
             <div className="stat-icon">
               <Grid size={24} />
@@ -352,7 +352,7 @@ export default function Workflows() {
           <div 
             className={`stat-card ${activeStatCard === 'completed' ? 'active' : ''}`}
             onClick={() => setActiveStatCard('completed')}
-            style={{ '--accent-color': '#10b981' } as React.CSSProperties}
+            style={{ '--accent-color': settings.primaryColor } as React.CSSProperties}
           >
             <div className="stat-icon">
               <CheckCircle size={24} />
@@ -366,7 +366,7 @@ export default function Workflows() {
           <div 
             className={`stat-card ${activeStatCard === 'pending' ? 'active' : ''}`}
             onClick={() => setActiveStatCard('pending')}
-            style={{ '--accent-color': '#f59e0b' } as React.CSSProperties}
+            style={{ '--accent-color': settings.workflowPendingColor || settings.accentColor } as React.CSSProperties}
           >
             <div className="stat-icon">
               <Clock size={24} />
@@ -380,7 +380,7 @@ export default function Workflows() {
           <div 
             className={`stat-card ${activeStatCard === 'upcoming' ? 'active' : ''}`}
             onClick={() => setActiveStatCard('upcoming')}
-            style={{ '--accent-color': '#e91e8c' } as React.CSSProperties}
+            style={{ '--accent-color': settings.workflowUpcomingColor || settings.secondaryColor } as React.CSSProperties}
           >
             <div className="stat-icon">
               <Calendar size={24} />

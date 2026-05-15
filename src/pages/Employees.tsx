@@ -8,6 +8,16 @@ import { supabase, dbHelpers } from '../lib/supabase'
 import '../styles/Workflows.css'
 
 // Types
+interface Certification {
+  name: string
+  expiryDate: string
+}
+
+interface SocialLink {
+  platform: string
+  url: string
+}
+
 interface Employee {
   id: number
   name: string
@@ -18,12 +28,15 @@ interface Employee {
   location: string
   joinDate: string
   salary: string
-  status: 'Active' | 'On Leave' | 'Remote' | 'Part-Time' | 'Inactive'
+  status: 'Active' | 'On Leave' | 'Probation' | 'Terminated'
   performance: number
   projects: number
   tasksDone: number
   experience: string
   skills: string[]
+  bio: string
+  certifications: Certification[]
+  socialLinks: SocialLink[]
   avatar: null
   initials: string
   color: string
@@ -44,12 +57,15 @@ const transformUserToEmployee = (user: any, index: number): Employee => {
     location: user.location || 'Remote',
     joinDate: user.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent',
     salary: user.salary || '$60,000',
-    status: user.is_online ? 'Active' : 'Offline',
+    status: user.status || 'Active',
     performance: 4,
     projects: 0,
     tasksDone: 0,
     experience: 'Entry',
     skills: user.skills || [],
+    bio: user.bio || '',
+    certifications: user.certifications || [],
+    socialLinks: user.social_links || [],
     avatar: null,
     initials: user.name ? user.name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) : 'U',
     color: colors[index % colors.length]
@@ -183,10 +199,9 @@ export default function Employees() {
   const getStatusDotColor = (status: string) => {
     const colors: Record<string, string> = {
       'Active': '#10b981',
-      'Remote': '#3b82f6',
       'On Leave': '#f59e0b',
-      'Part-Time': '#fb923c',
-      'Inactive': '#6b7280'
+      'Probation': '#fb923c',
+      'Terminated': '#ef4444'
     }
     return colors[status] || '#6b7280'
   }
@@ -388,9 +403,8 @@ export default function Employees() {
             <option value="All">All Status</option>
             <option value="Active">Active</option>
             <option value="On Leave">On Leave</option>
-            <option value="Remote">Remote</option>
-            <option value="Part-Time">Part-Time</option>
-            <option value="Inactive">Inactive</option>
+            <option value="Probation">Probation</option>
+            <option value="Terminated">Terminated</option>
           </select>
 
           <select 
@@ -677,10 +691,9 @@ export default function Employees() {
                     <label>Status</label>
                     <select>
                       <option value="Active">Active</option>
-                      <option value="Remote">Remote</option>
                       <option value="On Leave">On Leave</option>
-                      <option value="Part-Time">Part-Time</option>
-                      <option value="Inactive">Inactive</option>
+                      <option value="Probation">Probation</option>
+                      <option value="Terminated">Terminated</option>
                     </select>
                   </div>
                 </div>
@@ -712,6 +725,24 @@ export default function Employees() {
                   <div className="form-group">
                     <label>Skills (comma separated)</label>
                     <input type="text" placeholder="React, TypeScript, Node.js" />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                    <label>Bio</label>
+                    <textarea placeholder="Enter employee bio..." rows={3} />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                    <label>Certifications (JSON format)</label>
+                    <textarea placeholder='[{"name": "AWS Certified", "expiryDate": "2024-12-31"}]' rows={2} />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                    <label>Social Links (JSON format)</label>
+                    <textarea placeholder='[{"platform": "LinkedIn", "url": "https://linkedin.com/in/username"}]' rows={2} />
                   </div>
                 </div>
               </form>
@@ -819,6 +850,42 @@ export default function Employees() {
                       </span>
                     ))}
                   </div>
+                </div>
+
+                <div className="detail-section">
+                  <h3>Bio</h3>
+                  <p className="profile-bio">{currentEmployee.bio || 'No bio provided'}</p>
+                </div>
+
+                <div className="detail-section">
+                  <h3>Certifications</h3>
+                  {currentEmployee.certifications && currentEmployee.certifications.length > 0 ? (
+                    <div className="certifications-grid">
+                      {currentEmployee.certifications.map((cert, index) => (
+                        <div key={index} className="certification-card">
+                          <div className="certification-name">{cert.name}</div>
+                          <div className="certification-expiry">Expires: {cert.expiryDate}</div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="no-data">No certifications provided</p>
+                  )}
+                </div>
+
+                <div className="detail-section">
+                  <h3>Social Links</h3>
+                  {currentEmployee.socialLinks && currentEmployee.socialLinks.length > 0 ? (
+                    <div className="social-links-grid">
+                      {currentEmployee.socialLinks.map((link, index) => (
+                        <a key={index} href={link.url} target="_blank" rel="noopener noreferrer" className="social-link">
+                          {link.platform}
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="no-data">No social links provided</p>
+                  )}
                 </div>
               </div>
             </div>

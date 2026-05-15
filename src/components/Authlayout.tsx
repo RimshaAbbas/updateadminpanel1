@@ -1,4 +1,5 @@
 import React from 'react'
+import { Zap } from 'lucide-react'
 import '../styles/AuthLayout.css'
 
 interface AuthLayoutProps {
@@ -32,8 +33,11 @@ export default function AuthLayout({ children, title, subtitle }: AuthLayoutProp
                   onError={(e) => {
                     // Falls back to Zap icon if logo not found
                     e.currentTarget.style.display = 'none'
+                    const icon = e.currentTarget.parentElement?.querySelector('.logo-icon') as HTMLElement
+                    if (icon) icon.style.display = 'flex'
                   }}
                 />
+                <Zap className="logo-icon" style={{ display: 'none', color: '#fff' }} size={32} />
               </div>
             </div>
 

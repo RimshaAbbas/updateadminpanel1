@@ -5,6 +5,7 @@ import { useRBAC } from "./hooks";
 import { PERMISSION_GROUPS, actionColor } from "./service";
 import { Role } from "./types";
 import { useSettings } from "../SettingsContext";  // ← global settings
+import { settings } from "../settings";  // ← settings control
 
 /* ─────────────────────────────────────────────
    3D Tilt card hook

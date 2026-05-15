@@ -61,21 +61,7 @@ export const getOnlineStatus = (isOnline: boolean, lastSeen: string | null) => {
 
 export type Role = 'super_admin' | 'admin' | 'manager' | 'editor' | 'viewer' | string;
 
-export const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super Admin',
-  admin: 'Admin',
-  manager: 'Manager',
-  editor: 'Editor',
-  viewer: 'Viewer',
-};
-
-export const ROLE_COLORS: Record<string, string> = {
-  super_admin: '#ef4444',
-  admin: '#f97316',
-  manager: '#eab308',
-  editor: '#22c55e',
-  viewer: '#6b7280',
-};
+import { ROLE_LABELS, ROLE_COLORS } from '../constants/roles';
 
 // ============================================================================
 // 2. LOCAL RBAC MOCKS & PLACEHOLDERS

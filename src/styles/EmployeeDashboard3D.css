@@ -1,0 +1,298 @@
+/* Professional 3D Animations for Employee Dashboard */
+
+/* 3D Float Animation */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-20px) translateZ(30px) rotateX(2deg) rotateY(5deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-40px) translateZ(60px) rotateX(-2deg) rotateY(-5deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-20px) translateZ(30px) rotateX(1deg) rotateY(3deg);
+    opacity: 0.8;
+  }
+}
+
+/* Particle Animation */
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateZ(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateZ(200px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* 3D Card Hover Effects */
+.emp-stat-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.emp-stat-card:hover {
+  transform: translateZ(40px) rotateX(0deg) rotateY(10deg) scale(1.05);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px rgba(231, 121, 249, 0.4);
+}
+
+/* 3D Blob Animation */
+.emp-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+  animation: float3d 10s ease-in-out infinite;
+}
+
+.emp-blob-1 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  left: 10%;
+}
+
+.emp-blob-2 {
+  width: 250px;
+  height: 250px;
+  top: 60%;
+  right: 15%;
+}
+
+.emp-blob-3 {
+  width: 200px;
+  height: 200px;
+  bottom: 20%;
+  left: 50%;
+}
+
+/* 3D Particle System */
+.emp-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: particleFloat 6s linear infinite;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* 3D Grid Background */
+.emp-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: 50px 50px;
+  opacity: 0.1;
+  transform: translateZ(-50px);
+  animation: gridFloat 20s ease-in-out infinite;
+}
+
+@keyframes gridFloat {
+  0%, 100% {
+    transform: translateZ(-50px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(-30px) translateY(-10px);
+  }
+}
+
+/* 3D Navigation Items */
+.emp-nav-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-nav-item:hover {
+  transform: translateX(8px) translateZ(20px) rotateY(5deg);
+}
+
+.emp-nav-item.active {
+  transform: translateX(4px) translateZ(15px) rotateY(2deg);
+}
+
+/* 3D Activity Items */
+.emp-activity-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-activity-item:hover {
+  transform: translateZ(10px) rotateX(2deg) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* 3D Project Cards */
+.emp-project-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-project-card:hover {
+  transform: translateZ(25px) rotateX(5deg) rotateY(-5deg) scale(1.03);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+/* 3D Modal Effects */
+.emp-modal {
+  transform: translateZ(100px) rotateX(2deg);
+  box-shadow: 0 25px 75px rgba(0,0,0,0.3);
+  animation: modalEntry 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalEntry {
+  from {
+    transform: translateZ(-200px) rotateX(15deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateZ(100px) rotateX(2deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 3D Button Effects */
+.emp-btn-primary,
+.emp-btn-secondary {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-btn-primary:hover,
+.emp-btn-secondary:hover {
+  transform: translateZ(8px) rotateX(-2deg) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.emp-btn-primary:active,
+.emp-btn-secondary:active {
+  transform: translateZ(2px) rotateX(0deg) scale(0.98);
+}
+
+/* 3D Profile Avatar */
+.emp-user-avatar {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.emp-user-avatar:hover {
+  transform: translateZ(15px) rotateY(10deg) scale(1.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* 3D Notification Button */
+.emp-notification-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.emp-notification-btn:hover {
+  transform: translateZ(10px) rotateZ(10deg) scale(1.1);
+}
+
+/* 3D Logo Wrapper */
+.emp-logo-wrapper {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-logo-wrapper:hover {
+  transform: translateZ(20px) rotateY(15deg) scale(1.05);
+}
+
+/* 3D Sidebar */
+.emp-sidebar {
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.emp-sidebar:hover {
+  transform: translateX(5px) translateZ(10px);
+}
+
+/* 3D Progress Bars */
+.emp-progress-fill {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-progress-fill:hover {
+  transform: translateZ(5px) scale(1.02);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* 3D Status Badges */
+.emp-status-badge,
+.emp-leave-status {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-status-badge:hover,
+.emp-leave-status:hover {
+  transform: translateZ(5px) rotateZ(5deg) scale(1.1);
+}
+
+/* 3D Table Rows */
+.emp-attendance-table tr {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.emp-attendance-table tr:hover {
+  transform: translateZ(8px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Responsive 3D Adjustments */
+@media (max-width: 768px) {
+  .emp-stat-card:hover {
+    transform: translateZ(20px) rotateX(0deg) rotateY(5deg) scale(1.02);
+  }
+  
+  .emp-nav-item:hover {
+    transform: translateX(4px) translateZ(10px) rotateY(2deg);
+  }
+  
+  .emp-project-card:hover {
+    transform: translateZ(15px) rotateX(2deg) rotateY(-2deg) scale(1.01);
+  }
+}
+
+/* Performance Optimizations */
+.emp-stat-card,
+.emp-nav-item,
+.emp-project-card,
+.emp-activity-item {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .emp-blob,
+  .emp-particle,
+  .emp-grid {
+    animation: none;
+  }
+  
+  .emp-stat-card:hover,
+  .emp-nav-item:hover,
+  .emp-project-card:hover {
+    transform: none;
+  }
+}

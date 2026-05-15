@@ -2,7 +2,7 @@
 .employee-dashboard {
   display: flex;
   min-height: 100vh;
-  background: #0f0a1a;
+  background: linear-gradient(135deg, #0f0a1a 0%, #1a0f2e 50%, #130d22 100%);
   color: #ffffff;
   position: relative;
   overflow: hidden;
@@ -151,17 +151,18 @@
 .emp-sidebar {
   width: 280px;
   background: linear-gradient(
-    145deg,
-    rgba(20, 10, 40, 0.95) 0%,
-    rgba(30, 15, 45, 0.90) 100%
+    180deg,
+    rgba(15, 10, 35, 0.98) 0%,
+    rgba(25, 15, 50, 0.95) 100%
   );
   backdrop-filter: blur(20px);
-  border-right: 1px solid rgba(236, 72, 153, 0.2);
+  border-right: 1px solid rgba(236, 72, 153, 0.15);
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 10;
-  animation: empSlideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: empSlideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 4px 0 30px rgba(236, 72, 153, 0.1);
 }
 
 @keyframes empSlideInLeft {
@@ -370,17 +371,18 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  animation: empFadeIn 0.8s ease-out 0.3s both;
+  animation: empFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  perspective: 1000px;
 }
 
 @keyframes empFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px) rotateX(5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotateX(0deg);
   }
 }
 
@@ -390,12 +392,13 @@
   justify-content: space-between;
   align-items: center;
   background: linear-gradient(
-    145deg,
-    rgba(30, 15, 45, 0.8) 0%,
-    rgba(20, 10, 40, 0.6) 100%
+    135deg,
+    rgba(20, 10, 40, 0.95) 0%,
+    rgba(30, 15, 50, 0.9) 100%
   );
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(236, 72, 153, 0.15);
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.1);
 }
 
 .emp-header-title {
@@ -562,6 +565,8 @@
   flex: 1;
   padding: 2rem;
   overflow-y: auto;
+  overflow-x: hidden;
+  transform-style: preserve-3d;
 }
 
 /* Loading State */
@@ -601,33 +606,51 @@
 .emp-stat-card {
   background: linear-gradient(
     145deg,
-    rgba(30, 15, 45, 0.8) 0%,
-    rgba(20, 10, 40, 0.6) 100%
+    rgba(25, 15, 50, 0.9) 0%,
+    rgba(15, 10, 35, 0.85) 100%
   );
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(236, 72, 153, 0.2);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(236, 72, 153, 0.25);
   border-radius: 16px;
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
-  animation: empStatCardFadeIn 0.5s ease-out;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: empStatCardFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
+}
+
+.emp-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.emp-stat-card:hover::before {
+  left: 100%;
 }
 
 .emp-stat-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(236, 72, 153, 0.4);
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+  transform: translateY(-12px) scale(1.05) rotateX(5deg);
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: 0 25px 50px rgba(236, 72, 153, 0.4), 0 0 30px rgba(236, 72, 153, 0.2);
 }
 
 @keyframes empStatCardFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(40px) scale(0.85) rotateX(10deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1) rotateX(0deg);
   }
 }
 
@@ -642,6 +665,12 @@
   color: #ec4899;
   margin-bottom: 1rem;
   animation: empIconPulse 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.emp-stat-card:hover .emp-stat-icon {
+  transform: scale(1.1) rotate(5deg);
+  background: rgba(236, 72, 153, 0.25);
 }
 
 @keyframes empIconPulse {
@@ -678,11 +707,22 @@
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.emp-stat-card:hover .emp-stat-value {
+  transform: scale(1.05);
+  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
 }
 
 .emp-stat-label {
   color: #a78bbd;
   font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.emp-stat-card:hover .emp-stat-label {
+  color: #f8f0ff;
 }
 
 .emp-stat-bg-icon {
@@ -707,6 +747,12 @@
   border-radius: 16px;
   padding: 1.5rem;
   animation: empSectionFadeIn 0.6s ease-out 0.2s both;
+  transition: all 0.3s ease;
+}
+
+.emp-recent-activity:hover {
+  border-color: rgba(236, 72, 153, 0.4);
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.15);
 }
 
 @keyframes empSectionFadeIn {
@@ -725,6 +771,11 @@
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.emp-recent-activity:hover h2 {
+  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
 }
 
 .emp-activity-list {
@@ -740,13 +791,17 @@
   padding: 1rem;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: empActivitySlideIn 0.4s ease-out;
+  cursor: pointer;
+  border: 1px solid transparent;
 }
 
 .emp-activity-item:hover {
-  background: rgba(236, 72, 153, 0.05);
-  transform: translateX(5px);
+  background: rgba(236, 72, 153, 0.1);
+  transform: translateX(8px) scale(1.02);
+  border-color: rgba(236, 72, 153, 0.3);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
 }
 
 @keyframes empActivitySlideIn {
@@ -768,6 +823,11 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.emp-activity-item:hover .emp-activity-icon {
+  transform: scale(1.1) rotate(5deg);
 }
 
 .emp-icon-success {
@@ -793,17 +853,33 @@
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.emp-activity-item:hover .emp-activity-title {
+  color: #f8f0ff;
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
 }
 
 .emp-activity-desc {
   color: #a78bbd;
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.emp-activity-item:hover .emp-activity-desc {
+  color: #d4a5d9;
 }
 
 .emp-activity-time {
   color: #9d6baa;
   font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.emp-activity-item:hover .emp-activity-time {
+  color: #c084fc;
 }
 
 /* Profile Section */

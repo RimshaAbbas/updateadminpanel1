@@ -1,0 +1,569 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   PROFILE SECTION - 3D SMOOTH ANIMATIONS & ENHANCED STYLING
+   Enhanced with login page color scheme and glass-morphism effects
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ROOT & LAYOUT ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes profileFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CARD & SECTION ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes cardHoverFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   INPUT & INTERACTIVE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes inputFocusGlow {
+  0% {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(167, 139, 250, 0.2);
+    box-shadow: none;
+  }
+  100% {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: rgba(167, 139, 250, 0.6);
+    box-shadow: 0 0 16px rgba(167, 139, 250, 0.15);
+  }
+}
+
+@keyframes skillBarFill {
+  from {
+    width: 0%;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes skillProgress {
+  from {
+    box-shadow: 0 0 0px rgba(167, 139, 250, 0);
+  }
+  to {
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.66);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BUTTON & BADGE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes buttonLift {
+  from {
+    transform: translateY(0px);
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+  }
+  to {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(168, 85, 247, 0.4);
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(167, 139, 250, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(167, 139, 250, 0.5);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL & OVERLAY ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   STATUS MESSAGE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes successSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes errorSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes successCheckmark {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TIMELINE & HISTORY ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes timelineGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 1), inset 0 0 12px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes historyCardSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   HOVER & INTERACTION EFFECTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes avatarHoverPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2), 0 8px 24px rgba(124, 58, 237, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(167, 139, 250, 0.1), 0 8px 32px rgba(168, 85, 247, 0.3);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   3D PERSPECTIVE & TRANSFORM ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes cardPerspective {
+  0% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes skillItemSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   COMPONENT-SPECIFIC STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.profile-root {
+  animation: profileFadeInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  perspective: 1200px;
+}
+
+.profile-header {
+  animation: headerSlideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  position: relative;
+  isolation: isolate;
+}
+
+.profile-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.1), transparent);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.profile-avatar {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-avatar:hover {
+  animation: avatarHoverPulse 2s ease-in-out infinite;
+}
+
+.profile-tabs {
+  animation: tabsSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+.profile-tab-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.profile-tab-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.profile-tab-btn:hover::before {
+  left: 100%;
+}
+
+.profile-tab-btn.active {
+  animation: buttonLift 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.profile-section {
+  animation: sectionFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.05), transparent 70%);
+  animation: glowPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.profile-section:nth-child(1) { animation-delay: 0.15s; }
+.profile-section:nth-child(2) { animation-delay: 0.25s; }
+.profile-section:nth-child(3) { animation-delay: 0.35s; }
+.profile-section:nth-child(4) { animation-delay: 0.45s; }
+
+.profile-input {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.profile-input:focus {
+  animation: inputFocusGlow 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.profile-textarea {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-textarea:focus {
+  animation: inputFocusGlow 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.profile-skill-bar {
+  animation: skillBarFill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+}
+
+.profile-skill-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: skillProgress 1s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 99px;
+}
+
+.profile-skill-item {
+  animation: skillItemSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-skill-item:hover {
+  transform: translateX(4px);
+}
+
+.profile-delete-btn {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-delete-btn:hover {
+  transform: scale(1.2) rotate(8deg);
+  color: #f87171;
+  animation: badgePulse 0.5s ease-out;
+}
+
+.profile-badge {
+  animation: badgePulse 2.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+.profile-badge::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  animation: badgeGlow 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.profile-work-history-item {
+  animation: historyCardSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-work-history-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+}
+
+.profile-timeline-dot {
+  animation: timelineGlow 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-modal-overlay {
+  animation: modalBackdropFade 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.profile-modal-content {
+  animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  position: relative;
+}
+
+.profile-success-message {
+  animation: successSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.profile-success-checkmark {
+  animation: successCheckmark 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  display: inline-block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SMOOTH SCROLL & STAGGER EFFECTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.profile-stagger-1 { animation-delay: 0.1s; }
+.profile-stagger-2 { animation-delay: 0.2s; }
+.profile-stagger-3 { animation-delay: 0.3s; }
+.profile-stagger-4 { animation-delay: 0.4s; }
+.profile-stagger-5 { animation-delay: 0.5s; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE ADJUSTMENTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .profile-root {
+    animation-duration: 0.5s;
+  }
+
+  .profile-header {
+    animation-duration: 0.4s;
+  }
+
+  .profile-section {
+    animation-duration: 0.4s;
+  }
+
+  .profile-tabs {
+    animation-duration: 0.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PRINT STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media print {
+  .profile-btn,
+  .profile-modal-overlay,
+  .profile-tabs,
+  .profile-delete-btn {
+    display: none !important;
+  }
+
+  .profile-root {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DARK MODE & SYSTEM PREFERENCES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  .profile-root {
+    background: linear-gradient(135deg, #13112a 0%, #1a1728 50%, #0f0d1f 100%);
+  }
+}
+
+/* Enhanced glassmorphism backdrop effects */
+.profile-glass {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth gradient transitions */
+.profile-gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background: linear-gradient(135deg, #a78bfa, #f472b6);
+  }
+  50% {
+    background: linear-gradient(135deg, #f472b6, #a78bfa);
+  }
+}

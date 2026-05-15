@@ -144,8 +144,7 @@
   border: 2px solid rgba(244,114,182,0.4);
   background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(168,85,247,0.15));
   padding: 2px;
-  position: relative; z-index: 1;
-  animation: logoPulse 3s ease-in-out infinite;
+  position: relative; z-index: 2;
 }
 
 .dash-logo-glow {
@@ -154,12 +153,6 @@
   background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
   filter: blur(10px);
   z-index: 0; opacity: 0.5;
-  animation: logoPulse 3s ease-in-out infinite;
-}
-
-@keyframes logoPulse {
-  0%,100% { opacity: 0.6; transform: scale(1); }
-  50%      { opacity: 1;   transform: scale(1.05); }
 }
 
 .dash-logo-name {

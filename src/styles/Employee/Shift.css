@@ -1,0 +1,314 @@
+/* ============================================================
+   SHIFTS MODULE — shifts-section.css
+   Professional animations & transitions for dark admin panel
+   ============================================================ */
+
+/* ── Keyframes ───────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--fill-width); }
+}
+
+@keyframes pulseGreen {
+  0%   { box-shadow: 0 0 0 0 rgba(29,158,117,0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(29,158,117,0); }
+  100% { box-shadow: 0 0 0 0 rgba(29,158,117,0); }
+}
+
+@keyframes badgePop {
+  0%   { transform: scale(0.75); opacity: 0; }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes rowSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gridCellPop {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes swapArrow {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(4px); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Page root ───────────────────────────────────────────── */
+
+/* Wrap ShiftsSection root in a div with class tt-root if needed */
+.ss-root {
+  animation: fadeIn 0.3s ease both;
+}
+
+/* ── Stat cards ──────────────────────────────────────────── */
+
+.ss-stat {
+  animation: fadeInUp 0.4s ease both;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.ss-stat:nth-child(1) { animation-delay: 0.05s; }
+.ss-stat:nth-child(2) { animation-delay: 0.10s; }
+.ss-stat:nth-child(3) { animation-delay: 0.15s; }
+.ss-stat:nth-child(4) { animation-delay: 0.20s; }
+
+.ss-stat:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167,139,250,0.25) !important;
+}
+
+/* ── Tab strip ───────────────────────────────────────────── */
+
+.ss-tab {
+  position: relative;
+  transition: color 0.18s ease;
+}
+
+.ss-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: #7c3aed;
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+.ss-tab.active::after { transform: scaleX(1); }
+
+/* ── Tab content panels ──────────────────────────────────── */
+
+.ss-tab-panel {
+  animation: fadeIn 0.22s ease both;
+}
+
+/* ── Weekly grid cells ───────────────────────────────────── */
+
+.ss-grid-cell {
+  animation: gridCellPop 0.3s ease both;
+}
+
+/* stagger cells across the row */
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(2) { animation-delay: 0.02s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(3) { animation-delay: 0.04s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(4) { animation-delay: 0.06s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(5) { animation-delay: 0.08s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(6) { animation-delay: 0.10s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(7) { animation-delay: 0.12s; }
+.ss-grid-row:nth-child(1) .ss-grid-cell:nth-child(8) { animation-delay: 0.14s; }
+
+.ss-grid-row:nth-child(2) .ss-grid-cell { animation-delay: calc(0.08s + var(--i, 0) * 0.02s); }
+.ss-grid-row:nth-child(3) .ss-grid-cell { animation-delay: calc(0.16s + var(--i, 0) * 0.02s); }
+.ss-grid-row:nth-child(4) .ss-grid-cell { animation-delay: calc(0.24s + var(--i, 0) * 0.02s); }
+
+/* Shift pill hover */
+.ss-shift-pill {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.ss-grid-cell:hover .ss-shift-pill {
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+/* Today column highlight pulse */
+.ss-today-col {
+  animation: pulseGreen 3s ease-in-out 0.5s infinite;
+}
+
+/* ── Upcoming shift cards ────────────────────────────────── */
+
+.tt-shift-card {
+  animation: slideInLeft 0.35s ease both;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.tt-shift-card:nth-child(1) { animation-delay: 0.05s; }
+.tt-shift-card:nth-child(2) { animation-delay: 0.10s; }
+.tt-shift-card:nth-child(3) { animation-delay: 0.15s; }
+.tt-shift-card:nth-child(4) { animation-delay: 0.20s; }
+.tt-shift-card:nth-child(5) { animation-delay: 0.25s; }
+
+.tt-shift-card:hover {
+  transform: translateX(3px);
+}
+
+/* Active-now badge pulse */
+.ss-active-badge {
+  animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1) both, pulseGreen 2.5s ease-in-out 0.5s infinite;
+}
+
+/* ── Swap request cards ──────────────────────────────────── */
+
+.ss-swap-card {
+  animation: scaleIn 0.3s ease both;
+  transition: opacity 0.25s ease;
+}
+.ss-swap-card:nth-child(1) { animation-delay: 0.05s; }
+.ss-swap-card:nth-child(2) { animation-delay: 0.12s; }
+
+/* Exchange arrow bounce */
+.ss-swap-arrow {
+  animation: swapArrow 1.4s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Approve / decline buttons */
+.ss-btn-approve,
+.ss-btn-decline {
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.ss-btn-approve:hover,
+.ss-btn-decline:hover  { opacity: 0.85; transform: translateY(-1px); }
+.ss-btn-approve:active,
+.ss-btn-decline:active { transform: scale(0.97); }
+
+/* ── Toast notification ──────────────────────────────────── */
+
+.ss-toast {
+  animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.ss-toast.leaving {
+  animation: toastOut 0.25s ease forwards;
+}
+
+/* ── History rows ────────────────────────────────────────── */
+
+.ss-history-row {
+  animation: rowSlide 0.3s ease both;
+  transition: background 0.15s ease;
+}
+.ss-history-row:nth-child(1) { animation-delay: 0.04s; }
+.ss-history-row:nth-child(2) { animation-delay: 0.08s; }
+.ss-history-row:nth-child(3) { animation-delay: 0.12s; }
+.ss-history-row:nth-child(4) { animation-delay: 0.16s; }
+.ss-history-row:nth-child(5) { animation-delay: 0.20s; }
+.ss-history-row:nth-child(6) { animation-delay: 0.24s; }
+
+.ss-history-row:hover {
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+}
+
+/* ── Summary progress bars ───────────────────────────────── */
+
+.ss-progress-fill {
+  animation: progressFill 0.9s cubic-bezier(0.4,0,0.2,1) 0.2s both;
+}
+
+/* Summary stat cards stagger */
+.ss-summary-stat {
+  animation: fadeInUp 0.35s ease both;
+}
+.ss-summary-stat:nth-child(1) { animation-delay: 0.04s; }
+.ss-summary-stat:nth-child(2) { animation-delay: 0.08s; }
+.ss-summary-stat:nth-child(3) { animation-delay: 0.12s; }
+.ss-summary-stat:nth-child(4) { animation-delay: 0.16s; }
+
+/* ── Legend items ────────────────────────────────────────── */
+
+.ss-legend-item {
+  animation: fadeIn 0.3s ease both;
+  transition: opacity 0.15s ease;
+}
+.ss-legend-item:hover { opacity: 0.75; }
+
+/* ── Form inputs in swap modal ───────────────────────────── */
+
+.ss-input {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  outline: none;
+}
+.ss-input:focus {
+  border-color: rgba(167,139,250,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+}
+
+/* ── Skeleton loader ─────────────────────────────────────── */
+
+.ss-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ── Generic utility ─────────────────────────────────────── */
+
+.ss-icon-btn {
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.ss-icon-btn:hover  { color: #a78bfa; transform: scale(1.1); }
+.ss-icon-btn:active { transform: scale(0.95); }
+
+.ss-btn {
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+}
+.ss-btn:hover  { transform: translateY(-1px); opacity: 0.88; }
+.ss-btn:active { transform: scale(0.97); }
+
+/* ── Reduced motion ──────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count:       1 !important;
+    transition-duration:      0.01ms !important;
+  }
+}

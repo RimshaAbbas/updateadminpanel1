@@ -3,13 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import {
   LogOut, User, Settings, Bell, Home, Users,
   Zap, DollarSign, CheckCircle, Clock,
-  AlertCircle, BarChart2, ChevronRight, Activity, Wifi, WifiOff, Shield, Key, ClipboardList
+  AlertCircle, BarChart2, ChevronRight, Activity, Wifi, WifiOff, Shield, Key, ClipboardList, Megaphone
 } from 'lucide-react'
 
 // Internal imports
 import { supabase, dbHelpers } from '../lib/supabase'
 import { getActivityLogs, ActivityLog, timeAgo, ACTION_ICONS } from '../lib/activity'
 import { useSettings } from '../lib/SettingsContext'
+import { ROLE_LABELS, ROLE_COLORS } from '../constants/roles'
 import '../styles/Dashboard.css'
 
 // ==========================================================
@@ -19,28 +20,6 @@ export type UserRole = 'super_admin' | 'admin' | 'manager' | 'employee' | 'freel
 
 export const getMyRole = async (): Promise<UserRole> => {
   return 'super_admin'; 
-};
-// ============================================================================
-// CONSTANTS (Manually defined here to fix export issues)
-// ============================================================================
-export const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super Admin',
-  admin: 'Admin',
-  manager: 'Manager',
-  employee: 'Employee',
-  freelancer: 'Freelancer',
-  client: 'Client',
-  viewer: 'Viewer',
-};
-
-export const ROLE_COLORS: Record<string, string> = {
-  super_admin: '#ef4444', 
-  admin: '#f97316',       
-  manager: '#eab308',     
-  employee: '#22c55e',    
-  freelancer: '#06b6d4',  
-  client: '#8b5cf6',      
-  viewer: '#6b7280',      
 };
 
 // ============================================================================
@@ -143,8 +122,9 @@ export default function Dashboard() {
         if (!authUser) return navigate('/login')
 
         setUser({ id: authUser.id, name: authUser.user_metadata?.name || 'User', email: authUser.email || '' })
-        await dbHelpers.updatePresence(authUser.id, true)
-        await dbHelpers.updateLastLogin(authUser.id)
+        // Temporarily disabled due to RLS recursion issue
+        // await dbHelpers.updatePresence(authUser.id, true)
+        // await dbHelpers.updateLastLogin(authUser.id)
 
         const [role, logs] = await Promise.all([getMyRole(), getActivityLogs(8)])
         setMyRole(role)
@@ -161,7 +141,10 @@ export default function Dashboard() {
     const handleClick = (e: MouseEvent) => {
       if (!(e.target as HTMLElement).closest('.user-menu-wrapper')) setShowUserMenu(false)
     }
-    const handleBeforeUnload = () => { if (user?.id) dbHelpers.updatePresence(user.id, false) }
+    const handleBeforeUnload = () => { 
+      // Temporarily disabled due to RLS recursion issue
+      // if (user?.id) dbHelpers.updatePresence(user.id, false) 
+    }
     
     document.addEventListener('click', handleClick)
     window.addEventListener('beforeunload', handleBeforeUnload)
@@ -171,7 +154,8 @@ export default function Dashboard() {
 
   const handleLogout = async () => {
     try {
-      if (user?.id) await dbHelpers.updatePresence(user.id, false)
+      // Temporarily disabled due to RLS recursion issue
+      // if (user?.id) await dbHelpers.updatePresence(user.id, false)
       await supabase.auth.signOut()
       navigate('/login')
     } catch { navigate('/login') }
@@ -184,6 +168,8 @@ export default function Dashboard() {
     { id: 'users',     icon: <Users size={18} />,     label: 'Users' },
     { id: 'workflows', icon: <BarChart2 size={18} />, label: 'Workflows' },
     { id: 'employees', icon: <Users size={18} />,     label: 'Employees' },
+    { id: 'time-tracking', icon: <Clock size={18} />, label: 'Time Tracking' },
+    { id: 'announcements', icon: <Megaphone size={18} />, label: 'Announcements' },
     { id: 'rbac',      icon: <Shield size={18} />,    label: 'RBAC Access' }, 
     { id: 'settings',  icon: <Settings size={18} />,  label: 'Settings' },
   ]
