@@ -2,10 +2,9 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Users as UsersIcon, Eye, Edit3,
-  Home, BarChart2, Clock, Settings, ChevronRight,
-  Bell, User, LogOut, Crown, Search, RefreshCw,
+  User, Crown, Search, RefreshCw,
   Calendar, CheckCircle, AlertCircle, Shield,
-  UserCheck, Activity
+  UserCheck, Activity, Clock
 } from 'lucide-react'
 
 // 1. Cleaned up imports (No missing exports here anymore!)
@@ -94,7 +93,7 @@ const TemporaryAccessManager = () => <PlaceholderCard title="Temporary Access" i
 // MAIN USERS COMPONENT
 // ============================================================================
 
-export default function Users() {
+export default function Users({ panelOnly = false }: { panelOnly?: boolean }) {
   const navigate = useNavigate()
   
   const [users, setUsers] = useState<UserRole[]>([])
@@ -103,7 +102,6 @@ export default function Users() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [updating, setUpdating] = useState<string | null>(null)
-  const [showUserMenu, setShowUserMenu] = useState(false)
   const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null)
   const [debugInfo, setDebugInfo] = useState<string>('')
 
@@ -113,11 +111,6 @@ export default function Users() {
 
   useEffect(() => {
     loadData()
-    const handleClick = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('.user-menu-wrapper')) setShowUserMenu(false)
-    }
-    document.addEventListener('click', handleClick)
-    return () => document.removeEventListener('click', handleClick)
   },[])
 
   const loadData = async () => {
@@ -193,26 +186,10 @@ export default function Users() {
     setTimeout(() => setToast(null), 3000)
   }
 
-  const handleLogout = async () => {
-    try {
-      if (currentUser?.id) await dbHelpers.updatePresence(currentUser.id, false)
-    } catch (err) {}
-    await supabase.auth.signOut()
-    navigate('/login')
-  }
-
   const filtered = users.filter(u =>
     u.email.toLowerCase().includes(search.toLowerCase()) ||
     (u.name && u.name.toLowerCase().includes(search.toLowerCase()))
   )
-
-  const navItems =[
-    { icon: <Home size={18} />, label: 'Dashboard', path: '/dashboard' },
-    { icon: <UsersIcon size={18} />, label: 'Users', path: '/users', active: true },
-    { icon: <BarChart2 size={18} />, label: 'Workflows', path: '#' },
-    { icon: <Clock size={18} />, label: 'Pending', path: '#' },
-    { icon: <Settings size={18} />, label: 'Settings', path: '/settings' },
-  ]
 
   const roleStats = {
     total: users.length,
@@ -230,79 +207,10 @@ export default function Users() {
     ...(canManageUsers(myRole) ?[{ label: 'Actions', icon: <UserCheck size={11} />, color: '#8b5cf6' }] :[])
   ]
 
-  if (loading) return <div className="dash-loading"><div className="dash-spinner" /></div>
+  if (loading) return <div style={{ display: 'flex', justifyContent: 'center', padding: '60px' }}><div className="dash-spinner" /></div>
 
   return (
-    <div className="dash-wrapper">
-      <div className="dash-bg">
-        <div className="dash-blob dash-blob-1" /><div className="dash-blob dash-blob-2" /><div className="dash-blob dash-blob-3" />
-        <div className="dash-grid" />
-      </div>
-
-      <aside className="dash-sidebar">
-        <div className="dash-logo">
-          <div className="dash-logo-img-wrap">
-            <img src="/logo.png" alt="Logo" className="dash-logo-img" onError={e => { e.currentTarget.style.display = 'none' }} />
-            <div className="dash-logo-glow" />
-          </div>
-          <div><span className="dash-logo-name">ClickTake</span><span className="dash-logo-sub">Admin Panel</span></div>
-        </div>
-
-        <nav className="dash-nav">
-          {navItems.map((item, i) => (
-            <a key={i} href={item.path}
-              onClick={e => { e.preventDefault(); if (item.path !== '#') navigate(item.path) }}
-              className={`dash-nav-item${item.active ? ' active' : ''}`}>
-              {item.icon}<span>{item.label}</span>
-              {item.active && <ChevronRight size={14} className="dash-nav-arrow" />}
-            </a>
-          ))}
-        </nav>
-
-        <div className="dash-sidebar-footer">
-          <div className="dash-user-mini">
-            <div className="dash-avatar-sm">
-              {currentUser?.name?.charAt(0).toUpperCase()}
-              <div className="status-indicator-online"></div>
-            </div>
-            <div>
-              <p className="dash-mini-name">{currentUser?.name}</p>
-              <p className="dash-mini-email">{currentUser?.email}</p>
-            </div>
-          </div>
-          {myRole && (
-            <div className="dash-role-badge" style={{ background: `${ROLE_COLORS[myRole] || '#fff'}22`, color: ROLE_COLORS[myRole] || '#fff', border: `1px solid ${ROLE_COLORS[myRole] || '#fff'}44` }}>
-              {ROLE_LABELS[myRole] || 'User'}
-            </div>
-          )}
-        </div>
-      </aside>
-
-      <main className="dash-main">
-        <header className="dash-topbar">
-          <div>
-            <h1 className="dash-topbar-title">User Management 👥</h1>
-            <p className="dash-topbar-sub">Manage roles and permissions</p>
-          </div>
-          <div className="dash-topbar-right">
-            <button className="dash-icon-btn"><Bell size={18} /><span className="dash-notif-dot" /></button>
-            <div className="user-menu-wrapper">
-              <button className="dash-profile-btn" onClick={() => setShowUserMenu(!showUserMenu)}>
-                <div className="dash-avatar">{currentUser?.name?.charAt(0).toUpperCase()}</div>
-                <span className="dash-profile-name">{currentUser?.name}</span>
-              </button>
-              {showUserMenu && (
-                <div className="dash-dropdown">
-                  <a href="#" className="dash-drop-item" onClick={e => { e.preventDefault(); navigate('/settings') }}><Settings size={15} />Settings</a>
-                  <hr className="dash-drop-hr" />
-                  <button className="dash-drop-item dash-drop-logout" onClick={handleLogout}><LogOut size={15} />Logout</button>
-                </div>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <div className="dash-content">
+    <>
           {debugInfo && (
             <div style={{ background: '#7f1d1d22', border: '1px solid #ef444433', borderRadius: 8, padding: '10px 16px', marginBottom: 16, fontSize: 12, color: '#fca5a5', display: 'flex', alignItems: 'center', gap: 8 }}>
               <AlertCircle size={14} />
@@ -450,15 +358,12 @@ export default function Users() {
           {/* TAB 4: AUDIT LOGS */}
           {activeTab === 'audit' && <AuditLogViewer />}
 
-        </div>
-      </main>
-
-      {toast && (
-        <div className={`users-toast users-toast-${toast.type}`}>
-          {toast.type === 'success' ? <CheckCircle size={16} /> : <AlertCircle size={16} />}
-          {toast.msg}
-        </div>
-      )}
-    </div>
+          {toast && (
+            <div className={`users-toast users-toast-${toast.type}`}>
+              {toast.type === 'success' ? <CheckCircle size={16} /> : <AlertCircle size={16} />}
+              {toast.msg}
+            </div>
+          )}
+  </>
   )
 }

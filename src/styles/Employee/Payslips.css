@@ -1,62 +1,61 @@
 /* ============================================================
    Payslips.css — HR Payslip Module
-   Aesthetic: Refined light/cream — editorial ledger meets
-   modern fintech. Warm parchment tones with ink-blue accents.
+   Unified theme: emp-theme.css color palette
    ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+@import './emp-theme.css';
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap');
 
 /* ── Variables ───────────────────────────────────────────────── */
 :root {
-  --ps-bg:           #f5f2ed;
-  --ps-bg-alt:       #ede9e2;
-  --ps-surface:      #ffffff;
-  --ps-surface-2:    #faf9f6;
-  --ps-border:       #ddd8cf;
-  --ps-border-light: #e8e4dc;
+  --ps-bg:           #1A0A2E;
+  --ps-bg-alt:       #0D0A1A;
+  --ps-surface:      #1E1035;
+  --ps-surface-2:    rgba(30,16,53,0.6);
+  --ps-border:       #3D2060;
+  --ps-border-light: rgba(61, 32, 96, 0.4);
 
-  --ps-ink:          #1c1917;
-  --ps-ink-2:        #44403c;
-  --ps-ink-3:        #78716c;
-  --ps-ink-4:        #a8a29e;
+  --ps-ink:          #FFFFFF;
+  --ps-ink-2:        #A090C0;
+  --ps-ink-3:        #8070A0;
+  --ps-ink-4:        #7A6A99;
 
-  /* Accent — slate-indigo */
-  --ps-accent:       #2a3f6f;
-  --ps-accent-light: rgba(42,63,111,0.09);
-  --ps-accent-glow:  rgba(42,63,111,0.18);
+  /* Accent */
+  --ps-accent: var(--emp-btn-pink);
+  --ps-accent-light: rgba(123, 63, 228, 0.12);
+  --ps-accent-glow:  rgba(123, 63, 228, 0.25);
 
   /* Semantic */
-  --ps-green:        #166534;
-  --ps-green-bg:     rgba(22,101,52,0.07);
-  --ps-green-border: rgba(22,101,52,0.2);
+  --ps-green:        var(--emp-success);
+  --ps-green-bg:     rgba(74, 222, 128, 0.1);
+  --ps-green-border: rgba(74, 222, 128, 0.25);
 
-  --ps-red:          #991b1b;
-  --ps-red-bg:       rgba(153,27,27,0.07);
-  --ps-red-border:   rgba(153,27,27,0.2);
+  --ps-red:          var(--emp-danger);
+  --ps-red-bg:       rgba(248, 113, 113, 0.1);
+  --ps-red-border:   rgba(248, 113, 113, 0.25);
 
-  --ps-gold:         #92400e;
-  --ps-gold-bg:      rgba(146,64,14,0.08);
-  --ps-gold-border:  rgba(146,64,14,0.22);
+  --ps-gold:         var(--emp-pending);
+  --ps-gold-bg:      rgba(251, 191, 36, 0.1);
+  --ps-gold-border:  rgba(251, 191, 36, 0.25);
 
-  --ps-blue:         #1e3a8a;
-  --ps-blue-bg:      rgba(30,58,138,0.07);
-  --ps-blue-border:  rgba(30,58,138,0.2);
+  --ps-blue:         var(--emp-info);
+  --ps-blue-bg:      rgba(96, 165, 250, 0.1);
+  --ps-blue-border:  rgba(96, 165, 250, 0.25);
 
-  --ps-teal:         #115e59;
-  --ps-teal-bg:      rgba(17,94,89,0.07);
+  --ps-teal:         #2DD4BF;
+  --ps-teal-bg:      rgba(45, 212, 191, 0.1);
 
-  --ps-radius-sm:    6px;
-  --ps-radius-md:    12px;
-  --ps-radius-lg:    18px;
-  --ps-shadow:       0 1px 4px rgba(28,25,23,0.08), 0 4px 20px rgba(28,25,23,0.06);
-  --ps-shadow-md:    0 4px 24px rgba(28,25,23,0.1), 0 1px 2px rgba(28,25,23,0.06);
+  --ps-radius-sm:    var(--emp-radius-sm);
+  --ps-radius-md:    var(--emp-radius-md);
+  --ps-radius-lg:    var(--emp-radius-lg);
+  --ps-shadow:       var(--emp-shadow-sm);
+  --ps-shadow-md:    var(--emp-shadow-md);
 
-  --ps-font-display: 'Playfair Display', serif;
-  --ps-font-body:    'Plus Jakarta Sans', sans-serif;
+  --ps-font-display: var(--emp-font);
+  --ps-font-body:    var(--emp-font);
   --ps-font-mono:    'IBM Plex Mono', monospace;
 
-  --ps-transition:   200ms cubic-bezier(0.4,0,0.2,1);
-  --ps-transition-slow: 350ms cubic-bezier(0.4,0,0.2,1);
+  --ps-transition:   var(--emp-transition-fast);
+  --ps-transition-slow: var(--emp-transition);
 }
 
 /* ── Reset ───────────────────────────────────────────────────── */
@@ -67,15 +66,10 @@
 /* ── Module Root ─────────────────────────────────────────────── */
 .payslips-module {
   font-family: var(--ps-font-body);
-  background: var(--ps-bg);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   color: var(--ps-ink);
   min-height: 100vh;
-  animation: psModuleIn 0.45s ease both;
-}
-
-@keyframes psModuleIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  animation: empFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ── Header ──────────────────────────────────────────────────── */
@@ -223,7 +217,7 @@
   padding: 8px 12px;
   border: 1px solid var(--ps-border);
   border-radius: var(--ps-radius-sm);
-  background: var(--ps-bg);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   font-family: var(--ps-font-body);
   font-size: 0.8rem;
   color: var(--ps-ink);
@@ -526,7 +520,7 @@
 }
 
 .ps-att-item:last-child { border-right: none; }
-.ps-att-item:hover { background: var(--ps-bg); }
+.ps-att-item:hover { background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%); }
 
 .ps-att-icon { font-size: 1.1rem; }
 
@@ -569,7 +563,7 @@
   border-radius: var(--ps-radius-sm) var(--ps-radius-sm) 0 0;
 }
 
-.ps-tab:hover { color: var(--ps-ink); background: var(--ps-bg); }
+.ps-tab:hover { color: var(--ps-ink); background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%); }
 
 .ps-tab.active {
   color: var(--ps-accent);
@@ -641,7 +635,7 @@
 }
 
 .ps-line:last-child { border-bottom: none; }
-.ps-line:hover { background: var(--ps-bg); }
+.ps-line:hover { background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%); }
 
 .ps-line-left {
   display: flex;
@@ -853,7 +847,7 @@
 }
 
 .ps-tax-table-row:last-child { border-bottom: none; }
-.ps-tax-table-row:hover { background: var(--ps-bg); }
+.ps-tax-table-row:hover { background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%); }
 
 .ps-tax-table-row > span {
   padding: 11px 16px;
@@ -871,7 +865,7 @@
 
 /* ── YTD Tab ─────────────────────────────────────────────────── */
 .ps-ytd-banner {
-  background: linear-gradient(135deg, var(--ps-accent) 0%, #1e3a8a 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   color: rgba(255,255,255,0.85);
   border-radius: var(--ps-radius-md);
   padding: 12px 20px;
@@ -989,7 +983,7 @@
 }
 
 .ps-ytd-history-row:last-child { border-bottom: none; }
-.ps-ytd-history-row:hover { background: var(--ps-bg); }
+.ps-ytd-history-row:hover { background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%); }
 
 .ps-ytd-history-row > span {
   padding: 10px 16px;
@@ -1093,3 +1087,7 @@
   .ps-tax-table-row > span:nth-child(4) { display: none; }
   .ps-emp-info-grid { grid-template-columns: 1fr 1fr; }
 }
+
+
+
+

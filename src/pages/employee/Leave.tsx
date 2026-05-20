@@ -30,12 +30,12 @@ interface LeaveApplication {
 
 // ── Mock Data ──────────────────────────────────────────────────────────────
 const BALANCES: LeaveBalance[] = [
-  { type: "Annual",    total: 20, used: 7,  pending: 2, color: "#6EE7B7", icon: "🌴" },
-  { type: "Sick",      total: 10, used: 3,  pending: 0, color: "#93C5FD", icon: "🏥" },
-  { type: "Casual",    total: 8,  used: 5,  pending: 1, color: "#FCD34D", icon: "☕" },
-  { type: "Unpaid",    total: 30, used: 0,  pending: 0, color: "#F9A8D4", icon: "📋" },
-  { type: "Maternity", total: 90, used: 0,  pending: 0, color: "#C4B5FD", icon: "👶" },
-  { type: "Paternity", total: 15, used: 0,  pending: 0, color: "#FBB6CE", icon: "👨‍👧" },
+  { type: "Annual",    total: 20, used: 7,  pending: 2, color: "#EC4899", icon: "🌴" },
+  { type: "Sick",      total: 10, used: 3,  pending: 0, color: "#06B6D4", icon: "🏥" },
+  { type: "Casual",    total: 8,  used: 5,  pending: 1, color: "#8B5CF6", icon: "☕" },
+  { type: "Unpaid",    total: 30, used: 0,  pending: 0, color: "#F59E0B", icon: "📋" },
+  { type: "Maternity", total: 90, used: 0,  pending: 0, color: "#10B981", icon: "👶" },
+  { type: "Paternity", total: 15, used: 0,  pending: 0, color: "#EF4444", icon: "👨‍👧" },
 ];
 
 const HISTORY: LeaveApplication[] = [
@@ -316,36 +316,20 @@ export default function LeaveModule() {
 
   return (
     <div className="lm-root">
-      {/* Background decoration */}
-      <div className="lm-bg-blob lm-bg-blob-1" />
-      <div className="lm-bg-blob lm-bg-blob-2" />
-
       {/* Header */}
       <header className="lm-header">
         <div className="lm-header-left">
-          <div className="lm-logo">LM</div>
-          <div>
-            <h1 className="lm-title">Leave Portal</h1>
-            <p className="lm-subtitle">Manage your time away</p>
-          </div>
-        </div>
-        <div className="lm-header-right">
-          <div className="lm-employee">
-            <div className="emp-avatar">AH</div>
-            <div>
-              <p className="emp-name">Ahmed Hassan</p>
-              <p className="emp-dept">Engineering · Senior Dev</p>
-            </div>
-          </div>
+          <h1 className="lm-title">Leave Portal</h1>
+          <p className="lm-subtitle">Manage your time away</p>
         </div>
       </header>
 
       {/* Quick Stats */}
       <div className="quick-stats">
         {[
-          { label: "Available Annual", value: BALANCES[0].total - BALANCES[0].used - BALANCES[0].pending, color: "#6EE7B7" },
-          { label: "Pending Requests", value: pending.length, color: "#FCD34D" },
-          { label: "Taken This Year",  value: applications.filter(a => a.status === "Approved").reduce((s, a) => s + a.days, 0), color: "#93C5FD" },
+          { label: "Available Annual", value: BALANCES[0].total - BALANCES[0].used - BALANCES[0].pending, color: "#EC4899" },
+          { label: "Pending Requests", value: pending.length, color: "#8B5CF6" },
+          { label: "Taken This Year",  value: applications.filter(a => a.status === "Approved").reduce((s, a) => s + a.days, 0), color: "#06B6D4" },
         ].map(s => (
           <div className="qs-card" key={s.label}>
             <span className="qs-value" style={{ color: s.color }}>{s.value}</span>
@@ -383,9 +367,9 @@ export default function LeaveModule() {
               {BALANCES.map(b => <BalanceRing key={b.type} balance={b} />)}
             </div>
             <div className="balance-legend">
-              <span className="legend-item"><span className="legend-dot" style={{ background: "#6EE7B7" }} />Available</span>
+              <span className="legend-item"><span className="legend-dot" style={{ background: "#EC4899" }} />Available</span>
               <span className="legend-item"><span className="legend-dot" style={{ background: "#475569" }} />Used</span>
-              <span className="legend-item"><span className="legend-dot" style={{ background: "#FCD34D" }} />Pending</span>
+              <span className="legend-item"><span className="legend-dot" style={{ background: "#8B5CF6" }} />Pending</span>
             </div>
           </div>
         )}

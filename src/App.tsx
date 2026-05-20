@@ -24,7 +24,7 @@ import Shift from './pages/employee/Shift'
 import Reports from './pages/employee/Reports'
 import Holidays from './pages/employee/Holidays'
 import Payslips from './pages/employee/Payslips'
-import EmployeeSettings from './pages/employee/Settings'
+import EmployeeSettings from './pages/employee/Setting'
 import TimeTracking from './pages/TimeTracking'
 import RoleBasedRoute from './components/RoleBasedRoute'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -33,6 +33,7 @@ import RBACPage from './lib/RBAC/RBACPage'
 import { SettingsProvider } from './lib/SettingsContext'
 import Settings from './pages/Settings'
 import AnnouncementManagement from './pages/AnnouncementManagement'
+import Notifications from './pages/Notifications'
 import { cssVariables } from './lib/settings'
 
 function AppRoutes({
@@ -88,6 +89,7 @@ function AppRoutes({
       <Route path="/admin/rbac"            element={<ProtectedRoute><RBACPage /></ProtectedRoute>} />
       <Route path="/admin/announcements"   element={<ProtectedRoute><AnnouncementManagement /></ProtectedRoute>} />
       <Route path="/announcements"          element={<ProtectedRoute><AnnouncementManagement /></ProtectedRoute>} />
+      <Route path="/notifications"          element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
       <Route path="/role-based"            element={<ProtectedRoute><RoleBasedRoute /></ProtectedRoute>} />
 
       {/* ── Default / catch-all ──────────────────────────────────────────── */}

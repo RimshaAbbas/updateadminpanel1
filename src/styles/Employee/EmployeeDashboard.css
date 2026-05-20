@@ -1,12 +1,14 @@
 /* Employee Dashboard Styles */
+@import './emp-theme.css';
+
 .employee-dashboard {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0a1a 0%, #1a0f2e 50%, #130d22 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
+  color: var(--emp-white);
   position: relative;
   overflow: hidden;
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-family: var(--emp-font);
 }
 
 /* Animated Background */
@@ -15,10 +17,10 @@
   inset: 0;
   z-index: 0;
   background: 
-    radial-gradient(ellipse at 20% 30%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, #0f0a1a 0%, #1a0f2e 50%, #130d22 100%);
+    radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--emp-btn-pink) 18%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, color-mix(in srgb, var(--emp-btn-purple) 18%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--emp-btn-purple) 10%, transparent) 0%, transparent 50%),
+    linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
 }
 
 .emp-blob {
@@ -31,7 +33,7 @@
 .emp-blob-1 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, rgba(236, 72, 153, 0) 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--emp-btn-pink) 40%, transparent) 0%, rgba(236, 72, 153, 0) 70%);
   top: -100px;
   left: -100px;
   animation-duration: 18s;
@@ -41,7 +43,7 @@
 .emp-blob-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(168, 85, 247, 0) 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--emp-btn-purple) 30%, transparent) 0%, rgba(168, 85, 247, 0) 70%);
   bottom: -80px;
   right: -80px;
   animation-duration: 20s;
@@ -122,10 +124,10 @@
   box-shadow:
     80px 130px 0 rgba(236,72,153,0.5),
     220px 300px 0 rgba(59,130,246,0.4),
-    380px 90px 0 rgba(168,85,247,0.3),
+    380px 90px 0 var(--theme-secondary-15, rgba(168,85,247,0.3)),
     520px 370px 0 rgba(236,72,153,0.5),
     680px 220px 0 rgba(59,130,246,0.4),
-    840px 490px 0 rgba(168,85,247,0.3);
+    840px 490px 0 var(--theme-secondary-15, rgba(168,85,247,0.3));
   animation: empParticleFloat 25s linear infinite;
   animation-delay: -10s;
 }
@@ -152,17 +154,17 @@
   width: 280px;
   background: linear-gradient(
     180deg,
-    rgba(15, 10, 35, 0.98) 0%,
-    rgba(25, 15, 50, 0.95) 100%
+    var(--emp-bg-navy) 0%,
+    var(--emp-bg-main) 100%
   );
   backdrop-filter: blur(20px);
-  border-right: 1px solid rgba(236, 72, 153, 0.15);
+  border-right: 1px solid var(--theme-primary-15, rgba(236,72,153,0.15));
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 10;
   animation: empSlideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 4px 0 30px rgba(236, 72, 153, 0.1);
+  box-shadow: 4px 0 30px var(--theme-primary-10, rgba(236,72,153,0.1));
 }
 
 @keyframes empSlideInLeft {
@@ -178,7 +180,7 @@
 
 .emp-sidebar-header {
   padding: 2rem 1.5rem;
-  border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+  border-bottom: 1px solid var(--theme-primary-10, rgba(236,72,153,0.1));
 }
 
 .emp-logo-section {
@@ -190,7 +192,7 @@
 .emp-logo-wrapper {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple), var(--theme-accent));
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -204,7 +206,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(236,72,153,0.3), rgba(168,85,247,0.3), rgba(59,130,246,0.3));
+  background: linear-gradient(135deg, var(--theme-primary-20, rgba(236,72,153,0.3)), var(--theme-secondary-15, rgba(168,85,247,0.3)), var(--theme-accent-20, rgba(59,130,246,0.3)));
   z-index: -1;
   animation: empLogoPulse 3s ease-in-out infinite;
   filter: blur(6px);
@@ -212,11 +214,11 @@
 
 @keyframes empLogoPulse {
   0%, 100% {
-    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 4px 24px rgba(236, 72, 153, 0.6);
+    box-shadow: 0 4px 24px var(--theme-primary-25, rgba(236,72,153,0.6));
     transform: scale(1.05);
   }
 }
@@ -231,7 +233,7 @@
 .emp-org-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #f8f0ff;
+  color: var(--emp-white);
   background: linear-gradient(135deg, #ffffff 0%, #f9a8d4 50%, #c084fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -251,7 +253,7 @@
   padding: 1rem 1.5rem;
   background: none;
   border: none;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
@@ -267,18 +269,18 @@
   transform: translateY(-50%);
   width: 3px;
   height: 0;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple));
   transition: height 0.3s ease;
 }
 
 .emp-nav-item:hover {
-  background: rgba(236, 72, 153, 0.1);
-  color: #f8f0ff;
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
+  color: var(--emp-white);
   transform: translateX(5px);
 }
 
 .emp-nav-item.active {
-  background: rgba(236, 72, 153, 0.15);
+  background: var(--theme-primary-15, rgba(236,72,153,0.15));
   color: #ffffff;
 }
 
@@ -288,7 +290,7 @@
 
 .emp-sidebar-footer {
   padding: 1.5rem;
-  border-top: 1px solid rgba(236, 72, 153, 0.1);
+  border-top: 1px solid var(--theme-primary-10, rgba(236,72,153,0.1));
 }
 
 .emp-user-section {
@@ -301,7 +303,7 @@
 .emp-user-avatar {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple));
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -327,13 +329,13 @@
 
 .emp-user-name {
   font-weight: 600;
-  color: #f8f0ff;
+  color: var(--emp-white);
   font-size: 0.95rem;
 }
 
 .emp-user-role {
   font-size: 0.8rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   margin-bottom: 2px;
 }
 
@@ -397,8 +399,8 @@
     rgba(30, 15, 50, 0.9) 100%
   );
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(236, 72, 153, 0.15);
-  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.1);
+  border-bottom: 1px solid var(--theme-primary-15, rgba(236,72,153,0.15));
+  box-shadow: 0 4px 20px var(--theme-primary-10, rgba(236,72,153,0.1));
 }
 
 .emp-header-title {
@@ -422,7 +424,7 @@
 }
 
 .emp-header-subtitle {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 1rem;
 }
 
@@ -442,15 +444,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .emp-notification-btn:hover {
-  background: rgba(236, 72, 153, 0.1);
-  border-color: rgba(236, 72, 153, 0.4);
-  color: #f8f0ff;
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
+  color: var(--emp-white);
   transform: translateY(-2px);
 }
 
@@ -483,7 +485,7 @@
 .emp-profile-btn {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple));
   border: none;
   border-radius: 12px;
   display: flex;
@@ -495,7 +497,7 @@
 
 .emp-profile-btn:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
 }
 
 .emp-avatar-small {
@@ -541,7 +543,7 @@
   padding: 0.75rem 1rem;
   background: none;
   border: none;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -549,14 +551,14 @@
 }
 
 .emp-dropdown button:hover {
-  background: rgba(236, 72, 153, 0.1);
-  color: #f8f0ff;
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
+  color: var(--emp-white);
 }
 
 .emp-dropdown hr {
   border: none;
   height: 1px;
-  background: rgba(236, 72, 153, 0.1);
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
   margin: 0.5rem 0;
 }
 
@@ -577,15 +579,15 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #0f0a1a;
-  color: #a78bbd;
+  background: linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
+  color: var(--emp-subtitle);
 }
 
 .employee-dashboard-loading .loading-spinner {
   width: 50px;
   height: 50px;
   border: 3px solid rgba(236, 72, 153, 0.2);
-  border-top-color: #ec4899;
+  border-top-color: var(--emp-btn-pink);
   border-radius: 50%;
   animation: empSpin 1s linear infinite;
   margin-bottom: 1rem;
@@ -619,7 +621,7 @@
   animation: empStatCardFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   transform-style: preserve-3d;
-  box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
+  box-shadow: 0 8px 32px var(--theme-primary-15, rgba(236,72,153,0.15));
 }
 
 .emp-stat-card::before {
@@ -640,7 +642,7 @@
 .emp-stat-card:hover {
   transform: translateY(-12px) scale(1.05) rotateX(5deg);
   border-color: rgba(236, 72, 153, 0.5);
-  box-shadow: 0 25px 50px rgba(236, 72, 153, 0.4), 0 0 30px rgba(236, 72, 153, 0.2);
+  box-shadow: 0 25px 50px color-mix(in srgb, var(--emp-btn-pink) 40%, transparent), 0 0 30px rgba(236, 72, 153, 0.2);
 }
 
 @keyframes empStatCardFadeIn {
@@ -657,12 +659,12 @@
 .emp-stat-icon {
   width: 48px;
   height: 48px;
-  background: rgba(236, 72, 153, 0.15);
+  background: var(--theme-primary-15, rgba(236,72,153,0.15));
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ec4899;
+  color: var(--emp-btn-pink);
   margin-bottom: 1rem;
   animation: empIconPulse 3s ease-in-out infinite;
   transition: all 0.3s ease;
@@ -683,8 +685,8 @@
 }
 
 .emp-stat-primary .emp-stat-icon {
-  background: rgba(236, 72, 153, 0.15);
-  color: #ec4899;
+  background: var(--theme-primary-15, rgba(236,72,153,0.15));
+  color: var(--emp-btn-pink);
 }
 
 .emp-stat-success .emp-stat-icon {
@@ -716,13 +718,13 @@
 }
 
 .emp-stat-label {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.9rem;
   transition: all 0.3s ease;
 }
 
 .emp-stat-card:hover .emp-stat-label {
-  color: #f8f0ff;
+  color: var(--emp-white);
 }
 
 .emp-stat-bg-icon {
@@ -731,7 +733,7 @@
   right: -20px;
   font-size: 4rem;
   opacity: 0.05;
-  color: #ec4899;
+  color: var(--emp-btn-pink);
   transform: rotate(-15deg);
 }
 
@@ -751,8 +753,8 @@
 }
 
 .emp-recent-activity:hover {
-  border-color: rgba(236, 72, 153, 0.4);
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.15);
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
+  box-shadow: 0 10px 30px var(--theme-primary-15, rgba(236,72,153,0.15));
 }
 
 @keyframes empSectionFadeIn {
@@ -798,7 +800,7 @@
 }
 
 .emp-activity-item:hover {
-  background: rgba(236, 72, 153, 0.1);
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
   transform: translateX(8px) scale(1.02);
   border-color: rgba(236, 72, 153, 0.3);
   box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
@@ -857,12 +859,12 @@
 }
 
 .emp-activity-item:hover .emp-activity-title {
-  color: #f8f0ff;
+  color: var(--emp-white);
   text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
 }
 
 .emp-activity-desc {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
   transition: all 0.3s ease;
@@ -910,7 +912,7 @@
 .emp-profile-avatar {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple));
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -940,7 +942,7 @@
 }
 
 .emp-profile-info p {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   margin-bottom: 0.5rem;
 }
 
@@ -975,7 +977,7 @@
 }
 
 .emp-detail-label {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-weight: 500;
 }
 
@@ -1012,20 +1014,20 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(236, 72, 153, 0.2);
   border-radius: 8px;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
 }
 
 .emp-filter-btn:hover {
-  background: rgba(236, 72, 153, 0.1);
-  color: #f8f0ff;
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
+  color: var(--emp-white);
 }
 
 .emp-filter-btn.active {
   background: rgba(236, 72, 153, 0.2);
-  border-color: rgba(236, 72, 153, 0.4);
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
   color: #ffffff;
 }
 
@@ -1051,7 +1053,7 @@
 
 .emp-project-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(236, 72, 153, 0.4);
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
   box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
 }
 
@@ -1106,7 +1108,7 @@
 }
 
 .emp-project-desc {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.9rem;
   margin-bottom: 1rem;
   line-height: 1.5;
@@ -1127,7 +1129,7 @@
 
 .emp-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ec4899, #8b5cf6);
+  background: linear-gradient(90deg, var(--emp-btn-pink), var(--emp-btn-purple));
   border-radius: 4px;
   transition: width 0.5s ease;
   animation: empProgressShine 2s ease-in-out infinite;
@@ -1143,7 +1145,7 @@
 }
 
 .emp-progress-text {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -1159,7 +1161,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.85rem;
 }
 
@@ -1190,7 +1192,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.85rem;
 }
 
@@ -1212,7 +1214,7 @@
 }
 
 .emp-btn-checkin {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+  background: linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
 }
 
 .emp-btn-checkout {
@@ -1242,7 +1244,7 @@
 
 .emp-attendance-stat:hover {
   transform: translateY(-3px);
-  border-color: rgba(236, 72, 153, 0.4);
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
 }
 
 .emp-stat-number {
@@ -1253,7 +1255,7 @@
 }
 
 .emp-stat-text {
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.9rem;
 }
 
@@ -1289,10 +1291,10 @@
   text-align: left;
   padding: 1rem;
   background: rgba(255, 255, 255, 0.05);
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-weight: 600;
   font-size: 0.9rem;
-  border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+  border-bottom: 1px solid var(--theme-primary-10, rgba(236,72,153,0.1));
 }
 
 .emp-table-wrapper td {
@@ -1374,7 +1376,7 @@
 
 .emp-leave-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(236, 72, 153, 0.4);
+  border-color: color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
 }
 
 @keyframes empLeaveCardFadeIn {
@@ -1421,7 +1423,7 @@
 
 .emp-type-personal {
   background: rgba(168, 85, 247, 0.15);
-  color: #a855f7;
+  color: var(--emp-btn-purple);
 }
 
 .emp-type-emergency {
@@ -1441,13 +1443,13 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
 
 .emp-days-count {
-  color: #ec4899;
+  color: var(--emp-btn-pink);
   font-weight: 600;
 }
 
@@ -1505,24 +1507,24 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   transition: color 0.3s ease;
 }
 
 .emp-setting-item label:hover {
-  color: #f8f0ff;
+  color: var(--emp-white);
 }
 
 .emp-setting-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #ec4899;
+  accent-color: var(--emp-btn-pink);
 }
 
 /* Buttons */
 .emp-btn-primary {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, var(--emp-btn-pink), var(--emp-btn-purple));
   color: #ffffff;
   border: none;
   border-radius: 10px;
@@ -1537,12 +1539,12 @@
 
 .emp-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--emp-btn-pink) 40%, transparent);
 }
 
 .emp-btn-secondary {
   background: rgba(255, 255, 255, 0.05);
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   border: 1px solid rgba(236, 72, 153, 0.2);
   border-radius: 10px;
   padding: 0.75rem 1.5rem;
@@ -1555,8 +1557,8 @@
 }
 
 .emp-btn-secondary:hover {
-  background: rgba(236, 72, 153, 0.1);
-  color: #f8f0ff;
+  background: var(--theme-primary-10, rgba(236,72,153,0.1));
+  color: var(--emp-white);
   transform: translateY(-2px);
 }
 
@@ -1623,7 +1625,7 @@
 .emp-modal-header button {
   background: none;
   border: none;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 8px;
@@ -1646,7 +1648,7 @@
 .emp-form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #a78bbd;
+  color: var(--emp-subtitle);
   font-weight: 500;
   font-size: 0.9rem;
 }
@@ -1749,3 +1751,7 @@
     gap: 1rem;
   }
 }
+
+
+
+

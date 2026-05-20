@@ -1,4 +1,6 @@
 /* Projects Module Animations and Styles */
+/* Unified theme: emp-theme.css color palette */
+@import './emp-theme.css';
 
 /* ====== KEYFRAME ANIMATIONS ====== */
 
@@ -345,8 +347,8 @@
       #0f3460 45%, 
       #2d1b3d 60%, 
       #3b82f6 75%, 
-      #8b5cf6 90%, 
-      #ec4899 100%
+      var(--emp-btn-purple) 90%, 
+      var(--emp-btn-pink) 100%
     );
   overflow: hidden;
   perspective: 1200px;
@@ -827,3 +829,6 @@
     gap: 10px;
   }
 }
+
+
+

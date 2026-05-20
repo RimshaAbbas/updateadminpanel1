@@ -4,15 +4,14 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Settings as SettingsIcon, Palette, Building2, Image,
-  Save, RotateCcw, LogOut, Home, Users, BarChart2,
-  Clock, ChevronRight, Bell, User, Check, Zap, Eye,
+  Save, RotateCcw, LogOut,
+  User, Check, Zap,
   Sun, Moon, Monitor, Sparkles, Layers, Activity
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { useSettings, applyThemeVars, OrgSettings } from '../lib/SettingsContext'  // ← NEW
+import { useSettings, OrgSettings } from '../lib/SettingsContext'
 import '../styles/Settings.css'
 import '../styles/Animations.css'
-import BackButton from '../components/BackButton'
 
 const THEMES = [
   { id: 'pink-purple', name: 'Pink & Purple', primary: '#ec4899', secondary: '#a855f7', accent: '#8b5cf6', preview: ['#ec4899', '#a855f7', '#8b5cf6'] },
@@ -32,8 +31,6 @@ export default function Settings() {
   const [saved, setSaved] = useState(false)
   const [activeTab, setActiveTab] = useState<'org' | 'theme' | 'animations' | 'appearance' | 'account'>('org')
   const [logoPreview, setLogoPreview] = useState<string>(settings.logoUrl || '/logo.png')
-  const [showUserMenu, setShowUserMenu] = useState(false)
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null)
 
   useEffect(() => {
     setLogoPreview(settings.logoUrl || '/logo.png')
@@ -42,8 +39,6 @@ export default function Settings() {
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
       if (data.user) {
-        setUser({ name: data.user.user_metadata?.name || 'User', email: data.user.email || '' })
-        // only update if fields are empty (don't overwrite what user typed)
         if (!settings.adminEmail) {
           updateSettings({
             adminEmail: data.user.email || '',
@@ -54,11 +49,6 @@ export default function Settings() {
         navigate('/login')
       }
     })
-    const handle = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest('.user-menu-wrapper')) setShowUserMenu(false)
-    }
-    document.addEventListener('click', handle)
-    return () => document.removeEventListener('click', handle)
   }, [])
 
   // ── Helpers ───────────────────────────────────────────────────────────────
@@ -113,76 +103,7 @@ export default function Settings() {
   ] as const
 
   return (
-    <div className="dash-wrapper">
-      <div className="dash-bg">
-        <div className="dash-blob dash-blob-1" /><div className="dash-blob dash-blob-2" /><div className="dash-blob dash-blob-3" />
-        <div className="dash-grid" />
-      </div>
-
-      
-      {/* Sidebar */}
-      <aside className="dash-sidebar">
-        <div className="dash-logo">
-          <div className="dash-logo-img-wrap">
-            <img src={logoPreview} alt="Logo" className="dash-logo-img" onError={e => { e.currentTarget.style.display = 'none' }} />
-            <div className="dash-logo-glow" />
-          </div>
-          <div>
-            <span className="dash-logo-name">{settings.orgName}</span>
-            <span className="dash-logo-sub">{settings.orgTagline}</span>
-          </div>
-        </div>
-        <nav className="dash-nav">
-          {[
-            { icon: <Home size={18} />,        label: 'Dashboard', path: '/dashboard' },
-            { icon: <Users size={18} />,        label: 'Users',     path: '/users' },
-            { icon: <BarChart2 size={18} />,    label: 'Workflows', path: '#' },
-            { icon: <Clock size={18} />,        label: 'Pending',   path: '#' },
-            { icon: <SettingsIcon size={18} />, label: 'Settings',  path: '/settings', active: true },
-          ].map((item, i) => (
-            <a key={i} href={item.path}
-              onClick={item.path !== '#' ? e => { e.preventDefault(); navigate(item.path) } : undefined}
-              className={`dash-nav-item${item.active ? ' active' : ''}`}>
-              {item.icon}<span>{item.label}</span>
-              {item.active && <ChevronRight size={14} className="dash-nav-arrow" />}
-            </a>
-          ))}
-        </nav>
-        <div className="dash-sidebar-footer">
-          <div className="dash-user-mini">
-            <div className="dash-avatar-sm">{user?.name?.charAt(0).toUpperCase()}</div>
-            <div><p className="dash-mini-name">{user?.name}</p><p className="dash-mini-email">{user?.email}</p></div>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main */}
-      <main className="dash-main">
-        <header className="dash-topbar">
-          <div>
-            <h1 className="dash-topbar-title">Settings ⚙️</h1>
-            <p className="dash-topbar-sub">Customize your organization & appearance</p>
-          </div>
-          <div className="dash-topbar-right">
-            <button className="dash-icon-btn"><Bell size={18} /><span className="dash-notif-dot" /></button>
-            <div className="user-menu-wrapper">
-              <button className="dash-profile-btn" onClick={() => setShowUserMenu(!showUserMenu)}>
-                <div className="dash-avatar">{user?.name?.charAt(0).toUpperCase()}</div>
-                <span className="dash-profile-name">{user?.name}</span>
-              </button>
-              {showUserMenu && (
-                <div className="dash-dropdown">
-                  <a href="#" className="dash-drop-item"><User size={15} />Profile</a>
-                  <a href="#" className="dash-drop-item"><SettingsIcon size={15} />Settings</a>
-                  <hr className="dash-drop-hr" />
-                  <button className="dash-drop-item dash-drop-logout" onClick={handleLogout}><LogOut size={15} />Logout</button>
-                </div>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <div className="dash-content">
+    <>
           {/* Tabs */}
           <div className="sett-tabs">
             {tabs.map(tab => (
@@ -518,8 +439,6 @@ export default function Settings() {
               {saved ? <><Check size={15} /> Saved!</> : <><Save size={15} /> Save Changes</>}
             </button>
           </div>
-        </div>
-      </main>
-    </div>
+      </>
   )
 }

@@ -1,7 +1,8 @@
 /* ============================================================
    SHIFTS MODULE — shifts-section.css
-   Professional animations & transitions for dark admin panel
+   Unified theme: emp-theme.css color palette
    ============================================================ */
+@import './emp-theme.css';
 
 /* ── Keyframes ───────────────────────────────────────────── */
 
@@ -86,7 +87,7 @@
 
 /* Wrap ShiftsSection root in a div with class tt-root if needed */
 .ss-root {
-  animation: fadeIn 0.3s ease both;
+  animation: empFadeIn 0.3s ease both;
 }
 
 /* ── Stat cards ──────────────────────────────────────────── */
@@ -312,3 +313,5 @@
     transition-duration:      0.01ms !important;
   }
 }
+
+

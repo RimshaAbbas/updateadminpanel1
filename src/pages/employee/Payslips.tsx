@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import '../../styles/Employee/Payslips.css';
 
 // ── Types ─────────────────────────────────────────────────────
@@ -52,28 +52,6 @@ const EMPLOYEES: Employee[] = [
     bankAccount: 'XXXX XXXX 4821',
     panNumber: 'ABCDE1234F',
     pfNumber: 'PF/2021/001234',
-  },
-  {
-    id: 'E002',
-    name: 'Jane Smith',
-    designation: 'Lead UI/UX Designer',
-    department: 'Design',
-    employeeCode: 'EMP-2022-002',
-    joiningDate: '01 Jun 2022',
-    bankAccount: 'XXXX XXXX 7755',
-    panNumber: 'FGHIJ5678K',
-    pfNumber: 'PF/2022/005678',
-  },
-  {
-    id: 'E003',
-    name: 'Mike Johnson',
-    designation: 'QA Engineer',
-    department: 'Quality Assurance',
-    employeeCode: 'EMP-2020-003',
-    joiningDate: '10 Jan 2020',
-    bankAccount: 'XXXX XXXX 3309',
-    panNumber: 'KLMNO9012P',
-    pfNumber: 'PF/2020/009012',
   },
 ];
 
@@ -407,29 +385,25 @@ const printPayslip = (employee: Employee, payslip: Payslip) => {
 
 // ── Component ─────────────────────────────────────────────────
 const Payslips: React.FC = () => {
-  const [selectedEmployeeId, setSelectedEmployeeId] = useState<string>('E001');
+  const selectedEmployeeId = 'E001';
   const [selectedPayslip, setSelectedPayslip] = useState<Payslip | null>(null);
   const [searchMonth, setSearchMonth] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'breakdown' | 'tax' | 'ytd'>('breakdown');
   const slipRef = useRef<HTMLDivElement>(null);
 
-  const employee = useMemo(
-    () => EMPLOYEES.find(e => e.id === selectedEmployeeId)!,
-    [selectedEmployeeId]
-  );
+  const employee = EMPLOYEES[0];
 
   const employeePayslips = useMemo(() => {
     return PAYSLIPS
       .filter(p => p.employeeId === selectedEmployeeId)
       .filter(p => !searchMonth || p.monthLabel.toLowerCase().includes(searchMonth.toLowerCase()))
       .sort((a, b) => b.month.localeCompare(a.month));
-  }, [selectedEmployeeId, searchMonth]);
+  }, [searchMonth]);
 
-  // Auto-select latest when employee changes
+  // Auto-select latest on mount
   React.useEffect(() => {
     setSelectedPayslip(employeePayslips[0] ?? null);
-    setSearchMonth('');
-  }, [selectedEmployeeId]);
+  }, []);
 
   const totals = useMemo(() => selectedPayslip ? calcTotals(selectedPayslip) : null, [selectedPayslip]);
 
@@ -442,11 +416,6 @@ const Payslips: React.FC = () => {
     const pf = slips.reduce((s, p) => s + p.deductions.filter(d => d.label.includes('Provident')).reduce((x, d) => x + d.amount, 0), 0);
     const bonuses = slips.reduce((s, p) => s + p.earnings.filter(e => e.type === 'bonus').reduce((x, e) => x + e.amount, 0), 0);
     return { gross, net: gross - deductions, tax, pf, bonuses, months: slips.length };
-  }, [selectedEmployeeId]);
-
-  const handleEmployeeChange = useCallback((id: string) => {
-    setSelectedEmployeeId(id);
-    setSelectedPayslip(null);
   }, []);
 
   return (
@@ -458,18 +427,6 @@ const Payslips: React.FC = () => {
             <span className="ps-eyebrow">HR Portal</span>
             <h1 className="ps-title">Payslips</h1>
             <p className="ps-subtitle">Monthly salary statements & tax records</p>
-          </div>
-          <div className="ps-employee-switcher">
-            {EMPLOYEES.map(emp => (
-              <button
-                key={emp.id}
-                className={`emp-pill ${selectedEmployeeId === emp.id ? 'active' : ''}`}
-                onClick={() => handleEmployeeChange(emp.id)}
-              >
-                <span className="emp-avatar">{emp.name.charAt(0)}</span>
-                <span className="emp-pill-name">{emp.name.split(' ')[0]}</span>
-              </button>
-            ))}
           </div>
         </div>
       </header>

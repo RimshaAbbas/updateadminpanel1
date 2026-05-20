@@ -57,32 +57,20 @@ const Reports: React.FC = () => {
   // Sample Data
   const [attendance] = useState<AttendanceRecord[]>([
     { id: '1', employeeId: 'E001', employeeName: 'John Doe', date: new Date(2026, 4, 1), status: 'present', checkInTime: '09:00', checkOutTime: '18:00' },
-    { id: '2', employeeId: 'E002', employeeName: 'Jane Smith', date: new Date(2026, 4, 1), status: 'present', checkInTime: '09:15', checkOutTime: '17:45' },
     { id: '3', employeeId: 'E001', employeeName: 'John Doe', date: new Date(2026, 4, 2), status: 'late', checkInTime: '09:30', checkOutTime: '18:00' },
-    { id: '4', employeeId: 'E003', employeeName: 'Mike Johnson', date: new Date(2026, 4, 2), status: 'absent' },
     { id: '5', employeeId: 'E001', employeeName: 'John Doe', date: new Date(2026, 4, 3), status: 'present', checkInTime: '08:45', checkOutTime: '18:00' },
-    { id: '6', employeeId: 'E002', employeeName: 'Jane Smith', date: new Date(2026, 4, 3), status: 'half-day', checkInTime: '09:00', checkOutTime: '13:00' },
     { id: '7', employeeId: 'E001', employeeName: 'John Doe', date: new Date(2026, 4, 4), status: 'present', checkInTime: '09:00', checkOutTime: '18:00' },
-    { id: '8', employeeId: 'E002', employeeName: 'Jane Smith', date: new Date(2026, 4, 4), status: 'leave' },
-    { id: '9', employeeId: 'E003', employeeName: 'Mike Johnson', date: new Date(2026, 4, 5), status: 'present', checkInTime: '09:00', checkOutTime: '17:30' },
     { id: '10', employeeId: 'E001', employeeName: 'John Doe', date: new Date(2026, 4, 5), status: 'present', checkInTime: '09:00', checkOutTime: '18:00' },
   ]);
 
   const [projectHours] = useState<ProjectHours[]>([
     { id: '1', employeeId: 'E001', employeeName: 'John Doe', projectName: 'Project Alpha', date: new Date(2026, 4, 1), hours: 6, category: 'development' },
-    { id: '2', employeeId: 'E002', employeeName: 'Jane Smith', projectName: 'Project Beta', date: new Date(2026, 4, 1), hours: 5, category: 'design' },
     { id: '3', employeeId: 'E001', employeeName: 'John Doe', projectName: 'Project Alpha', date: new Date(2026, 4, 2), hours: 7, category: 'development' },
-    { id: '4', employeeId: 'E003', employeeName: 'Mike Johnson', projectName: 'Project Gamma', date: new Date(2026, 4, 2), hours: 4, category: 'testing' },
-    { id: '5', employeeId: 'E002', employeeName: 'Jane Smith', projectName: 'Project Beta', date: new Date(2026, 4, 3), hours: 6, category: 'design' },
     { id: '6', employeeId: 'E001', employeeName: 'John Doe', projectName: 'Project Alpha', date: new Date(2026, 4, 4), hours: 5, category: 'development' },
-    { id: '7', employeeId: 'E003', employeeName: 'Mike Johnson', projectName: 'Project Gamma', date: new Date(2026, 4, 5), hours: 8, category: 'testing' },
-    { id: '8', employeeId: 'E002', employeeName: 'Jane Smith', projectName: 'Project Beta', date: new Date(2026, 4, 5), hours: 4, category: 'documentation' },
   ]);
 
   const [performance] = useState<PerformanceMetric[]>([
     { id: '1', employeeId: 'E001', employeeName: 'John Doe', metric: 'Code Quality Score', value: 92, targetValue: 85, period: 'May 2026' },
-    { id: '2', employeeId: 'E002', employeeName: 'Jane Smith', metric: 'Design Satisfaction', value: 95, targetValue: 90, period: 'May 2026' },
-    { id: '3', employeeId: 'E003', employeeName: 'Mike Johnson', metric: 'Bug Resolution Rate', value: 88, targetValue: 80, period: 'May 2026' },
     { id: '4', employeeId: 'E001', employeeName: 'John Doe', metric: 'Project Delivery', value: 89, targetValue: 85, period: 'May 2026' },
   ]);
 

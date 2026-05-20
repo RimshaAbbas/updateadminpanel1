@@ -1,0 +1,503 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   EMPLOYEE DASHBOARD — UNIFIED THEME
+   Exact login page color palette
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Design Tokens ────────────────────────────────────────────────────── */
+:root {
+  --emp-bg-main:    #1A0A2E;
+  --emp-bg-purple:  #2D0A4E;
+  --emp-bg-navy:    #0D0A1A;
+
+  --emp-card-bg:    #1E1035;
+  --emp-card-border:#3D2060;
+
+  --emp-input-bg:   #150D2A;
+  --emp-input-border:#3A2555;
+  --emp-placeholder:#7A6A99;
+
+  --emp-btn-pink:   var(--emp-btn-pink);
+  --emp-btn-purple: var(--emp-btn-purple);
+  --emp-btn-gradient: var(--emp-btn-gradient);
+
+  --emp-heading:    #C970FF;
+  --emp-subtitle:   #A090C0;
+  --emp-label:      #8070A0;
+  --emp-link:       #A060E0;
+  --emp-white:      #FFFFFF;
+  --emp-icon:       #7A6A99;
+
+  --emp-alert-bg:   #0D2A1A;
+  --emp-alert-text: #A0C090;
+  --emp-warning:    #E0C030;
+
+  --emp-success:    #4ADE80;
+  --emp-danger:     #F87171;
+  --emp-info:       #60A5FA;
+  --emp-pending:    #FBBF24;
+
+  --emp-shadow-sm:  0 2px 8px rgba(224,64,160,0.2);
+  --emp-shadow-md:  0 4px 20px rgba(123,63,228,0.3);
+  --emp-shadow-lg:  0 8px 40px rgba(123,63,228,0.4);
+  --emp-shadow-glow:0 0 30px color-mix(in srgb, var(--emp-heading) 25%, transparent);
+
+  --emp-border-subtle: rgba(61,32,96,0.6);
+  --emp-border-glow:   color-mix(in srgb, var(--emp-heading) 35%, transparent);
+
+  --emp-transition:      0.3s cubic-bezier(0.16,1,0.3,1);
+  --emp-transition-fast: 0.15s cubic-bezier(0.16,1,0.3,1);
+
+  --emp-radius-sm:  8px;
+  --emp-radius-md:  12px;
+  --emp-radius-lg:  16px;
+  --emp-radius-xl:  24px;
+  --emp-font: 'Inter','Segoe UI',sans-serif;
+}
+
+/* ── Page base ────────────────────────────────────────────────────────── */
+.emp-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
+  color: #FFFFFF;
+  font-family: var(--emp-font);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Animated background blobs ────────────────────────────────────────── */
+.emp-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 40%, color-mix(in srgb, var(--emp-btn-pink) 25%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--emp-btn-purple) 20%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 85%, rgba(13,10,26,0.8) 0%, transparent 60%),
+    linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
+}
+
+.emp-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: empBlobFloat 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.emp-bg-blob-1 {
+  width: 550px; height: 550px;
+  background: radial-gradient(circle, var(--emp-btn-pink) 0%, var(--emp-btn-purple) 60%, transparent 80%);
+  opacity: 0.35;
+  top: -150px; left: -150px;
+  animation-duration: 14s;
+}
+.emp-bg-blob-2 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, var(--emp-btn-purple) 0%, var(--emp-bg-purple) 60%, transparent 80%);
+  opacity: 0.3;
+  bottom: -100px; right: -100px;
+  animation-duration: 16s;
+  animation-delay: -5s;
+}
+.emp-bg-blob-3 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, #C970FF 0%, var(--emp-btn-purple) 50%, transparent 80%);
+  opacity: 0.25;
+  top: 35%; right: 15%;
+  animation-duration: 12s;
+  animation-delay: -8s;
+}
+
+.emp-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,112,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,112,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: empGridMove 20s linear infinite;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────── */
+.emp-card {
+  background: var(--emp-card-bg);
+  border: 1px solid var(--emp-card-border);
+  border-radius: var(--emp-radius-lg);
+  padding: 20px;
+  position: relative;
+  transition: transform var(--emp-transition), box-shadow var(--emp-transition), border-color var(--emp-transition);
+  transform-style: preserve-3d;
+}
+.emp-card:hover {
+  transform: translateY(-4px) rotateX(1deg);
+  box-shadow: var(--emp-shadow-lg);
+  border-color: rgba(201,112,255,0.5);
+}
+.emp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(224,64,160,0.06) 0%, rgba(123,63,228,0.06) 100%);
+  opacity: 0;
+  transition: opacity var(--emp-transition);
+  pointer-events: none;
+}
+.emp-card:hover::before { opacity: 1; }
+
+/* ── Glass ────────────────────────────────────────────────────────────── */
+.emp-glass {
+  background: rgba(30,16,53,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(61,32,96,0.6);
+  border-radius: var(--emp-radius-lg);
+}
+
+/* ── Button ───────────────────────────────────────────────────────────── */
+.emp-btn {
+  background: var(--emp-btn-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--emp-radius-md);
+  padding: 10px 20px;
+  font-family: var(--emp-font);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform var(--emp-transition), box-shadow var(--emp-transition);
+  position: relative;
+  overflow: hidden;
+}
+.emp-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(224,64,160,0.45);
+}
+.emp-btn:active { transform: translateY(0) scale(0.98); }
+
+.emp-btn-outline {
+  background: transparent;
+  border: 1px solid var(--emp-card-border);
+  color: #A090C0;
+  border-radius: var(--emp-radius-md);
+  padding: 10px 20px;
+  font-family: var(--emp-font);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--emp-transition);
+}
+.emp-btn-outline:hover {
+  border-color: var(--emp-btn-pink);
+  color: #fff;
+  background: rgba(224,64,160,0.12);
+}
+
+/* ── Input ────────────────────────────────────────────────────────────── */
+.emp-input {
+  background: #150D2A;
+  border: 1px solid #3A2555;
+  border-radius: var(--emp-radius-md);
+  color: #fff;
+  font-family: var(--emp-font);
+  font-size: 14px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color var(--emp-transition), box-shadow var(--emp-transition);
+  outline: none;
+}
+.emp-input::placeholder { color: #7A6A99; }
+.emp-input:focus {
+  border-color: var(--emp-btn-purple);
+  box-shadow: 0 0 0 3px rgba(123,63,228,0.25);
+}
+
+/* ── Badge ────────────────────────────────────────────────────────────── */
+.emp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.emp-badge-success { background: rgba(74,222,128,0.15); color: #4ADE80; border: 1px solid rgba(74,222,128,0.3); }
+.emp-badge-danger  { background: rgba(248,113,113,0.15); color: #F87171; border: 1px solid rgba(248,113,113,0.3); }
+.emp-badge-warning { background: rgba(251,191,36,0.15);  color: #FBBF24; border: 1px solid rgba(251,191,36,0.3); }
+.emp-badge-info    { background: rgba(96,165,250,0.15);  color: #60A5FA; border: 1px solid rgba(96,165,250,0.3); }
+.emp-badge-purple  { background: rgba(201,112,255,0.15); color: #C970FF; border: 1px solid rgba(201,112,255,0.3); }
+
+/* ── Text helpers ─────────────────────────────────────────────────────── */
+.emp-heading      { color: #C970FF; font-weight: 700; }
+.emp-subtitle     { color: #A090C0; }
+.emp-label        { color: #8070A0; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.emp-gradient-text {
+  background: var(--emp-btn-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.emp-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #3D2060, transparent);
+  margin: 16px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   KEYFRAMES
+   ═══════════════════════════════════════════════════════════════════════ */
+@keyframes empBlobFloat {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  25%     { transform: translate(35px,-45px) scale(1.08) rotate(4deg); }
+  50%     { transform: translate(-25px,30px) scale(0.94) rotate(-3deg); }
+  75%     { transform: translate(40px,20px) scale(1.05) rotate(2deg); }
+}
+@keyframes empGridMove {
+  0%   { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+@keyframes empFadeInUp {
+  from { opacity:0; transform: translateY(28px) rotateX(6deg); }
+  to   { opacity:1; transform: translateY(0) rotateX(0deg); }
+}
+@keyframes empFadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes empSlideInLeft {
+  from { opacity:0; transform: translateX(-24px) rotateY(-6deg); }
+  to   { opacity:1; transform: translateX(0) rotateY(0deg); }
+}
+@keyframes empSlideInRight {
+  from { opacity:0; transform: translateX(24px) rotateY(6deg); }
+  to   { opacity:1; transform: translateX(0) rotateY(0deg); }
+}
+@keyframes empSlideInDown {
+  from { opacity:0; transform: translateY(-24px) rotateX(-6deg); }
+  to   { opacity:1; transform: translateY(0) rotateX(0deg); }
+}
+@keyframes empScaleIn {
+  from { opacity:0; transform: scale(0.88) rotateX(10deg); }
+  to   { opacity:1; transform: scale(1) rotateX(0deg); }
+}
+@keyframes empCardFloat {
+  0%,100% { transform: translateY(0) rotateX(0deg); }
+  50%     { transform: translateY(-6px) rotateX(1deg); }
+}
+@keyframes empPulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(224,64,160,0.4); }
+  50%     { box-shadow: 0 0 0 10px rgba(224,64,160,0); }
+}
+@keyframes empShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes empProgressFill {
+  from { width: 0%; }
+  to   { width: var(--fill-width,100%); }
+}
+@keyframes empCountUp {
+  from { transform: translateY(10px); opacity:0; }
+  to   { transform: translateY(0);    opacity:1; }
+}
+
+/* ── Animation utilities ──────────────────────────────────────────────── */
+.emp-anim-fade-up    { animation: empFadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+.emp-anim-fade-in    { animation: empFadeIn 0.4s ease both; }
+.emp-anim-slide-left { animation: empSlideInLeft 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.emp-anim-slide-right{ animation: empSlideInRight 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.emp-anim-slide-down { animation: empSlideInDown 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.emp-anim-scale-in   { animation: empScaleIn 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.emp-anim-float      { animation: empCardFloat 4s ease-in-out infinite; }
+.emp-anim-pulse      { animation: empPulseGlow 2s ease-in-out infinite; }
+.emp-delay-1 { animation-delay: 0.05s; }
+.emp-delay-2 { animation-delay: 0.10s; }
+.emp-delay-3 { animation-delay: 0.15s; }
+.emp-delay-4 { animation-delay: 0.20s; }
+.emp-delay-5 { animation-delay: 0.25s; }
+.emp-delay-6 { animation-delay: 0.30s; }
+
+/* ── Shimmer ──────────────────────────────────────────────────────────── */
+.emp-shimmer {
+  background: linear-gradient(90deg,
+    rgba(61,32,96,0.5) 25%,
+    rgba(123,63,228,0.3) 50%,
+    rgba(61,32,96,0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: empShimmer 1.5s infinite;
+  border-radius: var(--emp-radius-sm);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0D0A1A; }
+::-webkit-scrollbar-thumb { background: #3D2060; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--emp-btn-purple); }
+
+/* ── Stat card ────────────────────────────────────────────────────────── */
+.emp-stat-card {
+  background: var(--emp-card-bg);
+  border: 1px solid var(--emp-card-border);
+  border-radius: var(--emp-radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--emp-transition), box-shadow var(--emp-transition), border-color var(--emp-transition);
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.emp-stat-card:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(1deg);
+  box-shadow: var(--emp-shadow-lg), var(--emp-shadow-glow);
+  border-color: rgba(201,112,255,0.5);
+}
+.emp-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  animation: empCountUp 0.5s ease both;
+}
+.emp-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8070A0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.emp-stat-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--emp-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(224,64,160,0.2), color-mix(in srgb, var(--emp-btn-purple) 20%, transparent));
+  border: 1px solid color-mix(in srgb, var(--emp-btn-pink) 25%, transparent);
+  color: #C970FF;
+  transition: transform var(--emp-transition);
+}
+.emp-stat-card:hover .emp-stat-icon { transform: rotateY(15deg) scale(1.1); }
+
+/* ── Table ────────────────────────────────────────────────────────────── */
+.emp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.emp-table th {
+  background: rgba(21,13,42,0.9);
+  color: #8070A0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #3D2060;
+}
+.emp-table td {
+  padding: 12px 16px;
+  color: #A090C0;
+  border-bottom: 1px solid rgba(61,32,96,0.4);
+  transition: background var(--emp-transition-fast);
+}
+.emp-table tr:hover td {
+  background: rgba(30,16,53,0.8);
+  color: #fff;
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────── */
+.emp-progress-track {
+  height: 6px;
+  background: rgba(61,32,96,0.5);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.emp-progress-fill {
+  height: 100%;
+  background: var(--emp-btn-gradient);
+  border-radius: 3px;
+  animation: empProgressFill 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────────────── */
+.emp-tabs {
+  display: flex;
+  gap: 4px;
+  background: #150D2A;
+  border: 1px solid var(--emp-card-border);
+  border-radius: var(--emp-radius-md);
+  padding: 4px;
+}
+.emp-tab {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: calc(var(--emp-radius-md) - 2px);
+  border: none;
+  background: transparent;
+  color: #8070A0;
+  font-family: var(--emp-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--emp-transition);
+}
+.emp-tab.active, .emp-tab:hover {
+  background: var(--emp-btn-gradient);
+  color: #fff;
+  box-shadow: var(--emp-shadow-sm);
+}
+
+/* ── Alert ────────────────────────────────────────────────────────────── */
+.emp-alert {
+  background: #0D2A1A;
+  border: 1px solid rgba(160,192,144,0.3);
+  border-radius: var(--emp-radius-md);
+  color: #A0C090;
+  padding: 12px 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.emp-alert-warning {
+  background: rgba(224,192,48,0.08);
+  border-color: rgba(224,192,48,0.3);
+  color: #E0C030;
+}
+
+/* ── 3D helpers ───────────────────────────────────────────────────────── */
+.emp-perspective  { perspective: 1000px; }
+.emp-preserve-3d  { transform-style: preserve-3d; }
+
+
+/* ── Light theme overrides ────────────────────────────────────────────── */
+body.theme-light .emp-page,
+body.theme-light .employee-dashboard {
+  background: linear-gradient(135deg, var(--emp-bg-purple) 0%, var(--emp-bg-main) 60%, var(--emp-bg-navy) 100%);
+  color: var(--emp-white);
+}
+
+body.theme-light .emp-bg,
+body.theme-light .emp-bg-animation {
+  background: linear-gradient(135deg, #e8eeff 0%, #f0f4ff 60%, #f8f9ff 100%);
+}
+
+body.theme-light .emp-sidebar,
+body.theme-light .employee-sidebar {
+  background: rgba(255,255,255,0.95);
+  border-right-color: var(--emp-card-border);
+}
+
+body.theme-light .emp-sidebar .nav-item,
+body.theme-light .employee-sidebar .nav-item {
+  color: #374151;
+}
+
+body.theme-light .emp-card,
+body.theme-light .card {
+  background: var(--emp-card-bg);
+  border-color: var(--emp-card-border);
+  color: #1a1a2e;
+}

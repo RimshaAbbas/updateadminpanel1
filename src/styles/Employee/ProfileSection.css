@@ -1,7 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────
    PROFILE SECTION - 3D SMOOTH ANIMATIONS & ENHANCED STYLING
-   Enhanced with login page color scheme and glass-morphism effects
+   Unified theme: emp-theme.css color palette
    ───────────────────────────────────────────────────────────────────────── */
+@import './emp-theme.css';
 
 /* ═══════════════════════════════════════════════════════════════════════
    ROOT & LAYOUT ANIMATIONS
@@ -10,11 +11,11 @@
 @keyframes profileFadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(30px) rotateX(5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotateX(0deg);
   }
 }
 
@@ -47,11 +48,11 @@
 @keyframes sectionFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.98);
+    transform: translateY(20px) scale(0.95) rotateX(5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotateX(0deg);
   }
 }
 
@@ -85,13 +86,13 @@
 @keyframes inputFocusGlow {
   0% {
     background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(167, 139, 250, 0.2);
+    border-color: rgba(236, 72, 153, 0.2);
     box-shadow: none;
   }
   100% {
-    background: rgba(167, 139, 250, 0.1);
-    border-color: rgba(167, 139, 250, 0.6);
-    box-shadow: 0 0 16px rgba(167, 139, 250, 0.15);
+    background: rgba(236, 72, 153, 0.1);
+    border-color: rgba(236, 72, 153, 0.6);
+    box-shadow: 0 0 16px rgba(236, 72, 153, 0.15);
   }
 }
 
@@ -108,10 +109,10 @@
 
 @keyframes skillProgress {
   from {
-    box-shadow: 0 0 0px rgba(167, 139, 250, 0);
+    box-shadow: 0 0 0px rgba(236, 72, 153, 0);
   }
   to {
-    box-shadow: 0 0 12px rgba(167, 139, 250, 0.66);
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.66);
   }
 }
 
@@ -122,11 +123,11 @@
 @keyframes buttonLift {
   from {
     transform: translateY(0px);
-    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
   }
   to {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(168, 85, 247, 0.4);
+    box-shadow: 0 8px 28px rgba(236, 72, 153, 0.4);
   }
 }
 
@@ -539,7 +540,7 @@
 
 @media (prefers-color-scheme: dark) {
   .profile-root {
-    background: linear-gradient(135deg, #13112a 0%, #1a1728 50%, #0f0d1f 100%);
+    background: linear-gradient(135deg, #FDF0F8 0%, #F3E8FF 50%, #EEF2FF 100%) 50%, var(--emp-bg-navy) 100%);
   }
 }
 
@@ -567,3 +568,5 @@
     background: linear-gradient(135deg, #f472b6, #a78bfa);
   }
 }
+
+

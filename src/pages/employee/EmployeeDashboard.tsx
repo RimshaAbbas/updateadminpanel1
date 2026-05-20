@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
 import {
   User, Briefcase, Clock, Calendar, CheckCircle, AlertCircle,
   TrendingUp, Award, Coffee, Home, FileText, Settings,
@@ -16,6 +16,9 @@ import ProjectsSection from './Projects'
 import Timetracking from './Timetracking'
 import Attendance from './Attendance'
 import LeaveModule from './Leave'
+import Reports from './Reports'
+import Payslips from './Payslips'
+import SettingsPage from './Setting'
 import '../../styles/Employee/EmployeeDashboard.css'
 import '../../styles/EmployeeDashboard3D.css'
 
@@ -135,7 +138,7 @@ interface EmployeeProfile {
 function PayslipsSection({ payslips, isAdmin }: any) {
   const { settings } = useSettings()
   const safeSettings = settings || {
-    theme: { text: '#1f2937', background: '#ffffff', surface: '#f9fafb', border: '#e5e7eb' },
+    theme: { text: '#E0E0E0', background: '#1a0a2e', surface: '#1e1133', border: '#3d2060' },
     typography: { fontFamily: 'Inter, sans-serif', fontSize: { h2: '24px', h3: '20px', h4: '18px', base: '16px', small: '14px' }, fontWeight: { bold: '700', medium: '500' } },
     spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
     borderRadius: { medium: '8px', large: '12px', full: '9999px' },
@@ -434,17 +437,18 @@ function PayslipsSection({ payslips, isAdmin }: any) {
 
 export default function EmployeeDashboard() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { settings } = useSettings()
   
   // Safe settings fallback with deep merge
   const safeSettings = {
-    theme: settings?.theme || {
-      text: '#E0E0E0',
-      surface: '#1B1F3B',
-      border: '#9D4EDD',
-      background: '#0B0E27',
-      primary: '#8b5cf6',
-      secondary: '#ec4899'
+    theme: {
+      text:       settings?.themeColors?.text       || '#E0E0E0',
+      surface:    settings?.themeColors?.surface     || '#1E1133',
+      border:     settings?.themeColors?.border      || '#3d2060',
+      background: settings?.themeColors?.background  || '#1a0a2e',
+      primary:    settings?.themeColors?.primary     || '#7b2ff7',
+      secondary:  settings?.themeColors?.accent      || '#e91e8c',
     },
     typography: settings?.typography || {
       fontSize: {
@@ -459,25 +463,31 @@ export default function EmployeeDashboard() {
       },
       fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
     },
-    spacing: settings?.spacing || {
+    spacing: {
       xs: '4px',
       sm: '8px',
       md: '16px',
       lg: '24px',
       xl: '32px'
     },
-    borderRadius: settings?.borderRadius || {
+    borderRadius: {
       medium: '8px',
       large: '12px',
       full: '9999px'
     },
-    appName: settings?.appName || 'Admin Panel'
+    appName: settings?.orgName || 'Admin Panel'
   }
   
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<UserProfile | null>(null)
   const [employeeProfile, setEmployeeProfile] = useState<EmployeeProfile | null>(null)
-  const [activeSection, setActiveSection] = useState<'overview' | 'profile' | 'projects' | 'attendance' | 'leave' | 'payslips' | 'settings' | 'shifts' | 'holidays' | 'reports' | 'timetracking'>('overview')
+  const [activeSection, setActiveSection] = useState<'overview' | 'profile' | 'projects' | 'attendance' | 'leave' | 'payslips' | 'settings' | 'shifts' | 'reports' | 'timetracking'>('overview')
+
+  // Navigate to section passed via router state (e.g. from Holidays page)
+  useEffect(() => {
+    const section = (location.state as any)?.section
+    if (section) setActiveSection(section)
+  }, [location.state])
   const [showNotifications, setShowNotifications] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
   const [isAdmin, setIsAdmin] = useState(false)
@@ -928,35 +938,64 @@ export default function EmployeeDashboard() {
 
         <nav className="emp-nav">
           {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveSection(item.id as any)}
-              className={`emp-nav-item ${activeSection === item.id ? 'active' : ''}`}
-              style={{
-                background: activeSection === item.id ? 
-                  `linear-gradient(135deg, #fce7f3, #dbeafe)` : 
-                  'transparent',
-                color: activeSection === item.id ? '#831843' : safeSettings.theme.text,
-                border: `1px solid ${safeSettings.theme.border}`,
-                borderRadius: safeSettings.borderRadius.medium,
-                transform: activeSection === item.id ? 'translateX(4px)' : 'translateX(0)',
-                boxShadow: activeSection === item.id ? 
-                  `0 4px 16px #fce7f344` : 
-                  `0 2px 8px rgba(0,0,0,0.05)`,
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                padding: safeSettings.spacing.sm,
-                margin: safeSettings.spacing.xs,
-                display: 'flex',
-                alignItems: 'center',
-                gap: safeSettings.spacing.sm,
-                width: 'calc(100% - 16px)',
-                justifyContent: 'flex-start'
-              }}
-            >
-              {item.icon}
-              <span style={{ fontSize: safeSettings.typography.fontSize.small }}>{item.label}</span>
-              {activeSection === item.id && <ChevronRight size={16} />}
-            </button>
+            item.id === 'holidays' ? (
+              <Link
+                key={item.id}
+                to="/employee/holidays"
+                className="emp-nav-item"
+                style={{
+                  background: 'transparent',
+                  color: safeSettings.theme.text,
+                  border: `1px solid ${safeSettings.theme.border}`,
+                  borderRadius: safeSettings.borderRadius.medium,
+                  transform: 'translateX(0)',
+                  boxShadow: `0 2px 8px rgba(0,0,0,0.05)`,
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  padding: safeSettings.spacing.sm,
+                  margin: safeSettings.spacing.xs,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: safeSettings.spacing.sm,
+                  width: 'calc(100% - 16px)',
+                  justifyContent: 'flex-start',
+                  textDecoration: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                {item.icon}
+                <span style={{ fontSize: safeSettings.typography.fontSize.small }}>{item.label}</span>
+              </Link>
+            ) : (
+              <button
+                key={item.id}
+                onClick={() => setActiveSection(item.id as any)}
+                className={`emp-nav-item ${activeSection === item.id ? 'active' : ''}`}
+                style={{
+                  background: activeSection === item.id ? 
+                    `linear-gradient(135deg, #fce7f3, #dbeafe)` : 
+                    'transparent',
+                  color: activeSection === item.id ? '#831843' : safeSettings.theme.text,
+                  border: `1px solid ${safeSettings.theme.border}`,
+                  borderRadius: safeSettings.borderRadius.medium,
+                  transform: activeSection === item.id ? 'translateX(4px)' : 'translateX(0)',
+                  boxShadow: activeSection === item.id ? 
+                    `0 4px 16px #fce7f344` : 
+                    `0 2px 8px rgba(0,0,0,0.05)`,
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  padding: safeSettings.spacing.sm,
+                  margin: safeSettings.spacing.xs,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: safeSettings.spacing.sm,
+                  width: 'calc(100% - 16px)',
+                  justifyContent: 'flex-start'
+                }}
+              >
+                {item.icon}
+                <span style={{ fontSize: safeSettings.typography.fontSize.small }}>{item.label}</span>
+                {activeSection === item.id && <ChevronRight size={16} />}
+              </button>
+            )
           ))}
         </nav>
 
@@ -1069,19 +1108,13 @@ export default function EmployeeDashboard() {
           {activeSection === 'shifts' && (
             <ShiftsSection shifts={shifts} isAdmin={isAdmin} />
           )}
-          {activeSection === 'holidays' && (
+          {/* Holidays section removed - now navigates to standalone /employee/holidays page */}
+          {/* {activeSection === 'holidays' && (
             <HolidaysSection holidays={holidays} isAdmin={isAdmin} />
-          )}
-          {activeSection === 'reports' && (
-            <ReportsSection attendance={attendance} leaveRequests={leaveRequests} />
-          )}
-          {activeSection === 'payslips' && (
-            <PayslipsSection 
-              payslips={payslips}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeSection === 'settings' && <SettingsSection />}
+          )} */}
+          {activeSection === 'reports' && <Reports />}
+          {activeSection === 'payslips' && <Payslips />}
+          {activeSection === 'settings' && <SettingsPage />}
         </div>
       </main>
 
@@ -1329,106 +1362,20 @@ export default function EmployeeDashboard() {
   )
 }
 
-// Settings Section Component
-function SettingsSection() {
-  const { settings } = useSettings()
-  const safeSettings = settings || {
-    theme: { text: '#1f2937', background: '#ffffff', surface: '#f9fafb', border: '#e5e7eb' },
-    typography: { fontFamily: 'Inter, sans-serif', fontSize: { h3: '24px', h4: '18px', base: '16px', small: '14px' }, fontWeight: { bold: '700', medium: '500' } },
-    spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
-    borderRadius: { medium: '8px', large: '12px' },
-    appName: 'Admin Panel'
-  }
-  
-  return (
-    <div className="emp-settings" style={{ padding: safeSettings.spacing.lg }}>
-      <h2 style={{ 
-        color: safeSettings.theme.text,
-        fontSize: safeSettings.typography.fontSize.h3,
-        fontWeight: safeSettings.typography.fontWeight.bold,
-        marginBottom: safeSettings.spacing.lg
-      }}>Settings</h2>
-      <div className="emp-settings-card" style={{
-        background: safeSettings.theme.surface,
-        borderRadius: safeSettings.borderRadius.large,
-        padding: safeSettings.spacing.lg,
-        boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
-        maxWidth: '600px'
-      }}>
-        <h3 style={{
-          color: safeSettings.theme.text,
-          fontSize: safeSettings.typography.fontSize.h4,
-          fontWeight: safeSettings.typography.fontWeight.bold,
-          marginBottom: safeSettings.spacing.lg
-        }}>Notification Preferences</h3>
-        <div className="emp-setting-item" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: safeSettings.spacing.sm,
-          marginBottom: safeSettings.spacing.md
-        }}>
-          <label style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: safeSettings.spacing.sm,
-            color: safeSettings.theme.text,
-            fontSize: safeSettings.typography.fontSize.small,
-            cursor: 'pointer'
-          }}>
-            <input type="checkbox" defaultChecked style={{ marginRight: safeSettings.spacing.sm }} />
-            Email notifications for project updates
-          </label>
-        </div>
-        <div className="emp-setting-item" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: safeSettings.spacing.sm,
-          marginBottom: safeSettings.spacing.md
-        }}>
-          <label style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: safeSettings.spacing.sm,
-            color: safeSettings.theme.text,
-            fontSize: safeSettings.typography.fontSize.small,
-            cursor: 'pointer'
-          }}>
-            <input type="checkbox" defaultChecked style={{ marginRight: safeSettings.spacing.sm }} />
-            Daily attendance reminders
-          </label>
-        </div>
-        <div className="emp-setting-item" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: safeSettings.spacing.sm,
-          marginBottom: safeSettings.spacing.md
-        }}>
-          <label style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: safeSettings.spacing.sm,
-            color: safeSettings.theme.text,
-            fontSize: safeSettings.typography.fontSize.small,
-            cursor: 'pointer'
-          }}>
-            <input type="checkbox" defaultChecked style={{ marginRight: safeSettings.spacing.sm }} />
-            Leave request notifications
-          </label>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // Shifts Section Component
 function ShiftsSection({ shifts, isAdmin }: any) {
   const { settings } = useSettings()
-  const safeSettings = settings || {
-    theme: { text: '#1f2937', background: '#ffffff', surface: '#f9fafb', border: '#e5e7eb' },
-    typography: { fontFamily: 'Inter, sans-serif', fontSize: { h3: '24px', h4: '18px', base: '16px', small: '14px' }, fontWeight: { bold: '700', medium: '500' } },
+  const safeSettings = {
+    theme: settings?.themeColors ? {
+      text: settings.themeColors.text,
+      background: settings.themeColors.background,
+      surface: settings.themeColors.surface,
+      border: settings.themeColors.border,
+    } : { text: '#E0E0E0', background: '#1a0a2e', surface: '#1e1133', border: '#3d2060' },
+    typography: settings?.typography || { fontFamily: 'Inter, sans-serif', fontSize: { h3: '24px', h4: '18px', base: '16px', small: '14px' }, fontWeight: { bold: '700', medium: '500' } },
     spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
     borderRadius: { medium: '8px', large: '12px' },
-    appName: 'Admin Panel'
+    appName: settings?.orgName || 'Admin Panel'
   }
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   

@@ -85,27 +85,28 @@ export default function TimeTracking() {
         const { data: logs } = await dbHelpers.getAllTimeLogs(filters)
         setTimeLogs(logs || [])
 
-        // Load stats
-        const [statsResult, activeTimersResult] = await Promise.all([
-          dbHelpers.getTimeLogsStats({
-            department: departmentFilter === 'All Employees' ? undefined : departmentFilter,
-            start_date: dateRange.start,
-            end_date: dateRange.end,
-          }),
-          dbHelpers.getActiveTimersCount()
-        ])
-
-        if (statsResult.stats) {
-          setStats({
-            totalHoursToday: statsResult.stats.total_hours || 0,
-            totalHoursWeek: statsResult.stats.total_hours || 0,
-            pendingApprovals: statsResult.stats.pending_count || 0,
-            activeTimers: (activeTimersResult as any)?.count || 0
-          })
-        }
-      } catch (error) {
-        console.error('Error loading data:', error)
-        setError('Failed to load time tracking data. Please try again.')
+        // Load stats - ignore errors (table may not exist yet)
+        try {
+          const [statsResult, activeTimersResult] = await Promise.all([
+            dbHelpers.getTimeLogsStats({
+              department: departmentFilter === 'All Employees' ? undefined : departmentFilter,
+              start_date: dateRange.start,
+              end_date: dateRange.end,
+            }),
+            dbHelpers.getActiveTimersCount()
+          ])
+          if (statsResult.stats) {
+            setStats({
+              totalHoursToday: statsResult.stats.total_hours || 0,
+              totalHoursWeek: statsResult.stats.total_hours || 0,
+              pendingApprovals: statsResult.stats.pending_count || 0,
+              activeTimers: (activeTimersResult as any)?.count || 0
+            })
+          }
+        } catch { /* stats unavailable */ }
+      } catch (err) {
+        console.error('Error loading data:', err)
+        // Don't show error screen for missing tables - just show empty state
       } finally {
         setLoading(false)
       }
@@ -259,21 +260,8 @@ export default function TimeTracking() {
 
   if (loading) {
     return (
-      <div className="clicktake-workflows" style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        background: settings.theme.background
-      }}>
-        <div style={{
-          width: '50px',
-          height: '50px',
-          border: `4px solid ${settings.theme.border}`,
-          borderTop: `4px solid ${settings.theme.primary}`,
-          borderRadius: '50%',
-          animation: 'spin 1s linear infinite'
-        }}></div>
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '60px' }}>
+        <div className="dash-spinner"></div>
       </div>
     )
   }
@@ -284,9 +272,7 @@ export default function TimeTracking() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        height: '100vh',
-        background: settings.theme.background,
-        color: settings.theme.text,
+        padding: '60px',
         flexDirection: 'column',
         gap: '20px'
       }}>
@@ -322,95 +308,7 @@ export default function TimeTracking() {
   }
 
   return (
-    <div className="clicktake-workflows">
-      {/* 3D Particle Effects */}
-      <div className="particle-container">
-        {[...Array(20)].map((_, i) => (
-          <div 
-            key={i}
-            className="particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 15}s`,
-              animationDuration: `${15 + Math.random() * 10}s`
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <div className="logo-section">
-            <div className="logo-wrapper">
-              <img 
-                src={settings.logoUrl || '/logo.png'} 
-                alt={settings.orgName || 'CLICKTAKETECH'}
-                className="logo-image"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                  const fallback = e.currentTarget.nextElementSibling as HTMLElement
-                  if (fallback) fallback.style.display = 'flex'
-                }}
-              />
-              <div className="logo-fallback" style={{ display: 'none' }}>
-                <span className="logo-text">{settings.orgName || 'CLICKTAKETECH'}</span>
-              </div>
-            </div>
-            <span className="admin-label">{settings.orgTagline || 'Admin Panel'}</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <a href="/dashboard" className="nav-link">
-            <Timer size={20} />
-            <span>Dashboard</span>
-          </a>
-          <a href="/users" className="nav-link">
-            <Users size={20} />
-            <span>Users</span>
-          </a>
-          <a href="/workflows" className="nav-link">
-            <Timer size={20} />
-            <span>Workflows</span>
-          </a>
-          <a href="/employees" className="nav-link">
-            <Users size={20} />
-            <span>Employees</span>
-          </a>
-          <a href="/time-tracking" className="nav-link active">
-            <Clock size={20} />
-            <span>Time Tracking</span>
-          </a>
-          <a href="/rbac" className="nav-link">
-            <Timer size={20} />
-            <span>RBAC Access</span>
-          </a>
-          <a href="/settings" className="nav-link">
-            <Search size={20} />
-            <span>Settings</span>
-          </a>
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="user-section">
-            <div className="user-avatar">
-              <Users size={24} />
-            </div>
-            <div className="user-info">
-              <div className="user-name">{user?.name || 'Admin User'}</div>
-              <div className="user-email">{user?.email || 'admin@company.com'}</div>
-              <div className="user-badges">
-                <span className="online-badge">ONLINE</span>
-                <span className="role-badge">ADMIN</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <main className="main-content">
+    <>
         {/* Header */}
         <div className="page-header">
           <h1>Time Tracking Management</h1>
@@ -436,7 +334,7 @@ export default function TimeTracking() {
                   ? `2px solid ${getDepartmentColor(dept)}`
                   : '1px solid #1e2d45',
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                animation: `fadeInUp 0.5s ease ${index * 0.1}s both`,
+                
               }}
             >
               {departmentFilter === dept && (
@@ -510,8 +408,7 @@ export default function TimeTracking() {
         <div className="stats-container-horizontal" style={{ marginTop: '24px' }}>
           <div className="stat-card-horizontal" style={{
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            animation: 'fadeInUp 0.6s ease 0.2s both',
-          }}
+            }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-4px)'
             e.currentTarget.style.boxShadow = '0 8px 25px rgba(59, 130, 246, 0.3)'
@@ -546,8 +443,7 @@ export default function TimeTracking() {
           </div>
           <div className="stat-card-horizontal" style={{
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            animation: 'fadeInUp 0.6s ease 0.3s both',
-          }}
+            }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-4px)'
             e.currentTarget.style.boxShadow = '0 8px 25px rgba(139, 92, 246, 0.3)'
@@ -582,8 +478,7 @@ export default function TimeTracking() {
           </div>
           <div className="stat-card-horizontal" style={{
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            animation: 'fadeInUp 0.6s ease 0.4s both',
-          }}
+            }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-4px)'
             e.currentTarget.style.boxShadow = '0 8px 25px rgba(245, 158, 11, 0.3)'
@@ -618,8 +513,7 @@ export default function TimeTracking() {
           </div>
           <div className="stat-card-horizontal" style={{
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-            animation: 'fadeInUp 0.6s ease 0.5s both',
-          }}
+            }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-4px)'
             e.currentTarget.style.boxShadow = '0 8px 25px rgba(34, 197, 94, 0.3)'
@@ -748,8 +642,7 @@ export default function TimeTracking() {
           boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
           borderRadius: '12px',
           overflow: 'hidden',
-          animation: 'fadeInUp 0.7s ease 0.6s both',
-        }}>
+          }}>
           <table className="employees-table" style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -1065,8 +958,7 @@ export default function TimeTracking() {
           <div className="empty-state" style={{
             padding: '80px 24px',
             textAlign: 'center',
-            animation: 'fadeInUp 0.7s ease both',
-          }}>
+            }}>
             <div style={{
               width: '100px',
               height: '100px',
@@ -1271,7 +1163,6 @@ export default function TimeTracking() {
             }
           }
         `}</style>
-      </main>
-    </div>
+  </>
   )
 }

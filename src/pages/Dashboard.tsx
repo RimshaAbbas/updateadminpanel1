@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import {
   LogOut, User, Settings, Bell, Home, Users,
   Zap, DollarSign, CheckCircle, Clock,
@@ -12,6 +12,14 @@ import { getActivityLogs, ActivityLog, timeAgo, ACTION_ICONS } from '../lib/acti
 import { useSettings } from '../lib/SettingsContext'
 import { ROLE_LABELS, ROLE_COLORS } from '../constants/roles'
 import '../styles/Dashboard.css'
+
+import UsersPanel from './Users'
+import EmployeesPanel from './EmployeesNew'
+import WorkflowsPanel from './Workflows'
+import TimeTrackingPanel from './TimeTracking'
+import AnnouncementsPanel from './AnnouncementManagement'
+import SettingsPanel from './Settings'
+import NotificationsPanel from './NotificationsPanel'
 
 // ==========================================================
 // Local definition to bypass the broken ../lib/RBAC imports
@@ -96,10 +104,11 @@ interface UserData { id: string; name: string; email: string; }
 
 export default function Dashboard() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { settings } = useSettings()
   
   // App State
-  const [activeView, setActiveView]     = useState<'dashboard' | 'rbac'>('dashboard')
+  const [activeView, setActiveView] = useState<'dashboard' | 'rbac' | 'users' | 'employees' | 'workflows' | 'time-tracking' | 'announcements' | 'notifications' | 'settings'>('dashboard')
   const [user, setUser]                 = useState<UserData | null>(null)
   const [myRole, setMyRole]             = useState<UserRole | null>(null)
   const [isLoading, setIsLoading]       = useState(true)
@@ -164,14 +173,15 @@ export default function Dashboard() {
   if (isLoading) return <div className="dash-loading"><div className="dash-spinner"></div></div>
 
   const navItems =[
-    { id: 'dashboard', icon: <Home size={18} />,      label: 'Dashboard' },
-    { id: 'users',     icon: <Users size={18} />,     label: 'Users' },
-    { id: 'workflows', icon: <BarChart2 size={18} />, label: 'Workflows' },
-    { id: 'employees', icon: <Users size={18} />,     label: 'Employees' },
-    { id: 'time-tracking', icon: <Clock size={18} />, label: 'Time Tracking' },
+    { id: 'dashboard',     icon: <Home size={18} />,      label: 'Dashboard' },
+    { id: 'users',         icon: <Users size={18} />,     label: 'Users' },
+    { id: 'employees',     icon: <Users size={18} />,     label: 'Employees' },
+    { id: 'workflows',     icon: <BarChart2 size={18} />, label: 'Workflows' },
+    { id: 'time-tracking', icon: <Clock size={18} />,     label: 'Time Tracking' },
     { id: 'announcements', icon: <Megaphone size={18} />, label: 'Announcements' },
-    { id: 'rbac',      icon: <Shield size={18} />,    label: 'RBAC Access' }, 
-    { id: 'settings',  icon: <Settings size={18} />,  label: 'Settings' },
+    { id: 'notifications', icon: <Bell size={18} />,     label: 'Notifications' },
+    { id: 'rbac',          icon: <Shield size={18} />,    label: 'RBAC Access' }, 
+    { id: 'settings',      icon: <Settings size={18} />,  label: 'Settings' },
   ]
 
   return (
@@ -197,10 +207,7 @@ export default function Dashboard() {
         <nav className="dash-nav">
           {navItems.map((item) => (
             <button key={item.id} 
-              onClick={() => {
-                if (item.id === 'dashboard' || item.id === 'rbac') setActiveView(item.id as any);
-                else navigate(`/${item.id}`); 
-              }}
+              onClick={() => setActiveView(item.id as any)}
               className={`dash-nav-item${activeView === item.id ? ' active' : ''}`}
               style={{ width: '100%', background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer' }}>
               {item.icon}
@@ -237,10 +244,28 @@ export default function Dashboard() {
         <header className="dash-topbar">
           <div>
             <h1 className="dash-topbar-title">
-              {activeView === 'dashboard' ? `Welcome back, ${user?.name?.split(' ')[0]} 👋` : 'Role-Based Access Control (RBAC)'}
+              {activeView === 'dashboard' ? `Welcome back, ${user?.name?.split(' ')[0]} 👋`
+                : activeView === 'rbac' ? 'Role-Based Access Control'
+                : activeView === 'users' ? 'User Management'
+                : activeView === 'employees' ? 'Employees Management'
+                : activeView === 'workflows' ? 'Workflows & Projects'
+                : activeView === 'time-tracking' ? 'Time Tracking'
+                : activeView === 'announcements' ? 'Announcements'
+                : activeView === 'notifications' ? 'Notifications'
+                : activeView === 'settings' ? 'Settings'
+                : ''}
             </h1>
             <p className="dash-topbar-sub">
-              {activeView === 'dashboard' ? "Here's what's happening today" : "Manage roles, permissions, and security policies"}
+              {activeView === 'dashboard' ? "Here's what's happening today"
+                : activeView === 'rbac' ? 'Manage roles, permissions, and security policies'
+                : activeView === 'users' ? 'Manage roles and permissions'
+                : activeView === 'employees' ? 'Manage your team members'
+                : activeView === 'workflows' ? 'Track projects and workflows'
+                : activeView === 'time-tracking' ? 'Monitor employee time logs'
+                : activeView === 'announcements' ? 'Create and manage announcements'
+                : activeView === 'notifications' ? 'View and manage all system notifications'
+                : activeView === 'settings' ? 'Configure your admin panel'
+                : ''}
             </p>
           </div>
           <div className="dash-topbar-right">
@@ -255,7 +280,7 @@ export default function Dashboard() {
               </button>
               {showUserMenu && (
                 <div className="dash-dropdown">
-                  <button className="dash-drop-item" onClick={()=>navigate('/settings')}><Settings size={15} />Settings</button>
+                  <button className="dash-drop-item" onClick={()=>setActiveView('settings')}><Settings size={15} />Settings</button>
                   <hr className="dash-drop-hr" />
                   <button className="dash-drop-item dash-drop-logout" onClick={handleLogout}><LogOut size={15} />Logout</button>
                 </div>
@@ -265,7 +290,15 @@ export default function Dashboard() {
         </header>
 
         <div className="dash-content">
-          {activeView === 'dashboard' ? <DashboardWidgets activityLogs={activityLogs} /> : <RBACManager />}
+          {activeView === 'dashboard'     && <DashboardWidgets activityLogs={activityLogs} />}
+          {activeView === 'rbac'          && <RBACManager />}
+          {activeView === 'users'         && <UsersPanel />}
+          {activeView === 'employees'     && <EmployeesPanel />}
+          {activeView === 'workflows'     && <WorkflowsPanel />}
+          {activeView === 'time-tracking' && <TimeTrackingPanel />}
+          {activeView === 'announcements' && <AnnouncementsPanel />}
+          {activeView === 'notifications' && <NotificationsPanel />}
+          {activeView === 'settings'      && <SettingsPanel />}
         </div>
       </main>
     </div>

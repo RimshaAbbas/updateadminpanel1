@@ -1,30 +1,29 @@
 /* ==================== ATTENDANCE MODULE CSS ==================== */
+@import './emp-theme.css';
 
 /* CSS Variables */
 :root {
-  --primary-color: #0066cc;
-  --primary-light: #e6f2ff;
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
-  --danger-color: #ef4444;
-  --info-color: #6366f1;
-  --neutral-50: #f9fafb;
-  --neutral-100: #f3f4f6;
-  --neutral-200: #e5e7eb;
-  --neutral-300: #d1d5db;
-  --neutral-400: #9ca3af;
-  --neutral-500: #6b7280;
-  --neutral-600: #4b5563;
-  --neutral-700: #374151;
-  --neutral-800: #1f2937;
-  --neutral-900: #111827;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --primary-color: var(--emp-btn-pink);
+  --primary-light: rgba(224, 64, 160, 0.15);
+  --success-color: var(--emp-success);
+  --warning-color: var(--emp-pending);
+  --danger-color:  var(--emp-danger);
+  --info-color:    var(--emp-info);
+  --bg-dark:       var(--emp-bg-dark);
+  --bg-gradient:   linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
+  --surface-dark:  rgba(30, 16, 53, 0.9);
+  --surface-light: rgba(21, 13, 42, 0.85);
+  --border-color:   rgba(61,32,96,0.6);
+  --text-primary:   #FFFFFF;
+  --text-secondary: #A090C0;
+  --text-muted:     #8070A0;
+  --shadow-sm:     var(--emp-shadow-sm);
+  --shadow-md:     var(--emp-shadow-md);
+  --shadow-lg:     var(--emp-shadow-lg);
+  --shadow-xl:     0 20px 40px rgba(123, 63, 228, 0.3);
+  --transition-fast: var(--emp-transition-fast);
+  --transition-base: var(--emp-transition);
+  --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==================== ANIMATIONS ==================== */
@@ -32,22 +31,22 @@
 @keyframes slideInDown {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-30px) rotateX(5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotateX(0deg);
   }
 }
 
 @keyframes slideInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px) rotateX(-5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotateX(0deg);
   }
 }
 
@@ -63,11 +62,11 @@
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.9) rotateX(10deg);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) rotateX(0deg);
   }
 }
 
@@ -114,10 +113,10 @@
 
 @keyframes borderGlow {
   0% {
-    box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.3);
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.3);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(0, 102, 204, 0);
+    box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
   }
 }
 
@@ -144,11 +143,13 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
-  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
 /* ==================== HEADER ==================== */
@@ -157,15 +158,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #0052a3 100%);
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.9) 0%, rgba(139, 92, 246, 0.9) 100%);
   border-radius: 16px;
   padding: 40px;
   margin-bottom: 32px;
   color: white;
-  box-shadow: var(--shadow-lg);
-  animation: slideInDown 0.6s ease-out;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+  animation: slideInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(236, 72, 153, 0.25);
 }
 
 .attendance-header::before {
@@ -290,7 +293,7 @@
 }
 
 .action-icon.in {
-  background: linear-gradient(135deg, var(--primary-color) 0%, #0052a3 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
 }
 
 .action-icon.out {
@@ -468,13 +471,13 @@
 
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-color) 0%, #0052a3 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   border-radius: 2px;
   animation: progressBar 1s ease-out;
 }
 
 .stat-card.present-card .bar-fill {
-  background: linear-gradient(90deg, var(--success-color) 0%, #059669 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
 }
 
 .stat-card.late-card .bar-fill {
@@ -602,7 +605,7 @@
 
 .tab-button.active {
   color: white;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #0052a3 100%);
+  background: linear-gradient(135deg, #2D0A4E 0%, #1A0A2E 60%, #0D0A1A 100%);
   box-shadow: 0 0 0 3px var(--primary-light);
 }
 
@@ -1157,3 +1160,6 @@
     background: white;
   }
 }
+
+
+

@@ -328,91 +328,7 @@ export default function Employees() {
   }
 
   return (
-    <div className="clicktake-workflows">
-      {/* 3D Particle Effects */}
-      <div className="particle-container">
-        {[...Array(20)].map((_, i) => (
-          <div 
-            key={i}
-            className="particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 15}s`,
-              animationDuration: `${15 + Math.random() * 10}s`
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <div className="logo-section">
-            <div className="logo-wrapper">
-              <img 
-                src={settings.logoUrl || '/logo.png'} 
-                alt={settings.orgName || 'CLICKTAKETECH'}
-                className="logo-image"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                  const fallback = e.currentTarget.nextElementSibling as HTMLElement
-                  if (fallback) fallback.style.display = 'flex'
-                }}
-              />
-              <div className="logo-fallback" style={{ display: 'none' }}>
-                <span className="logo-text">{settings.orgName || 'CLICKTAKETECH'}</span>
-              </div>
-            </div>
-            <span className="admin-label">{settings.orgTagline || 'Admin Panel'}</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <a href="/dashboard" className="nav-link">
-            <Grid size={20} />
-            <span>Dashboard</span>
-          </a>
-          <a href="/users" className="nav-link">
-            <Users size={20} />
-            <span>Users</span>
-          </a>
-          <a href="/workflows" className="nav-link">
-            <Clipboard size={20} />
-            <span>Workflows</span>
-          </a>
-          <a href="/employees" className="nav-link active">
-            <Users size={20} />
-            <span>Employees</span>
-          </a>
-          <a href="/rbac" className="nav-link">
-            <Heart size={20} />
-            <span>RBAC Access</span>
-          </a>
-          <a href="/settings" className="nav-link">
-            <Search size={20} />
-            <span>Settings</span>
-          </a>
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="user-section">
-            <div className="user-avatar">
-              <Users size={24} />
-            </div>
-            <div className="user-info">
-              <div className="user-name">{user?.name || 'Admin User'}</div>
-              <div className="user-email">{user?.email || 'admin@clicktake.tech'}</div>
-              <div className="user-badges">
-                <span className="online-badge">ONLINE</span>
-                <span className="role-badge">SUPER ADMIN</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <main className="main-content">
+    <>
         {/* Header */}
         <div className="page-header">
           <h1>Employees Management</h1>
@@ -948,7 +864,6 @@ export default function Employees() {
             </div>
           </div>
         )}
-      </main>
-    </div>
+  </>
   )
 }

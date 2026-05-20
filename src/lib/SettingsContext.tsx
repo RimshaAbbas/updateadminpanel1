@@ -161,13 +161,70 @@ export const useSettings = () => useContext(SettingsContext)
 /** Apply CSS variables to :root so every page reacts instantly */
 export const applyThemeVars = (s: OrgSettings) => {
   const r = document.documentElement
+
+  // ── Admin panel vars ──────────────────────────────────────────────────
   r.style.setProperty('--theme-primary',    s.primaryColor)
   r.style.setProperty('--theme-secondary',  s.secondaryColor)
   r.style.setProperty('--theme-accent',     s.accentColor)
   r.style.setProperty('--color-primary',    s.primaryColor)
   r.style.setProperty('--color-secondary',  s.secondaryColor)
   r.style.setProperty('--color-accent',     s.accentColor)
-  // compact mode class on body
+  r.style.setProperty('--theme-primary-08', s.primaryColor + '14')
+  r.style.setProperty('--theme-primary-10', s.primaryColor + '1a')
+  r.style.setProperty('--theme-primary-15', s.primaryColor + '26')
+  r.style.setProperty('--theme-primary-16', s.primaryColor + '29')
+  r.style.setProperty('--theme-primary-20', s.primaryColor + '33')
+  r.style.setProperty('--theme-primary-25', s.primaryColor + '40')
+  r.style.setProperty('--theme-secondary-15', s.secondaryColor + '26')
+  r.style.setProperty('--theme-border', s.primaryColor + '2e')
+  const radii = { sharp: '0px', rounded: '12px', 'very-rounded': '20px' }
+  r.style.setProperty('--theme-radius', radii[s.borderRadius] || '12px')
+
+  // ── Employee panel vars ───────────────────────────────────────────────
+  r.style.setProperty('--emp-btn-pink',     s.primaryColor)
+  r.style.setProperty('--emp-btn-purple',   s.secondaryColor)
+  r.style.setProperty('--emp-btn-gradient', `linear-gradient(to right, ${s.primaryColor}, ${s.secondaryColor})`)
+  r.style.setProperty('--emp-heading',      s.accentColor)
+  r.style.setProperty('--emp-link',         s.secondaryColor)
+  r.style.setProperty('--emp-border-glow',  s.primaryColor + '59')
+  r.style.setProperty('--emp-shadow-sm',    `0 2px 8px ${s.primaryColor}33`)
+  r.style.setProperty('--emp-shadow-md',    `0 4px 20px ${s.secondaryColor}4d`)
+  r.style.setProperty('--emp-shadow-lg',    `0 8px 40px ${s.secondaryColor}66`)
+  r.style.setProperty('--emp-shadow-glow',  `0 0 30px ${s.accentColor}40`)
+
+  // ── Theme mode ────────────────────────────────────────────────────────
+  if (s.themeMode === 'light') {
+    r.style.setProperty('--bg',           '#f8f9fa')
+    r.style.setProperty('--card',         'rgba(255,255,255,0.9)')
+    r.style.setProperty('--text',         '#1a1a2e')
+    r.style.setProperty('--muted',        '#6b7280')
+    r.style.setProperty('--emp-bg-main',  '#f0f4ff')
+    r.style.setProperty('--emp-bg-purple','#e8eeff')
+    r.style.setProperty('--emp-bg-navy',  '#f8f9ff')
+    r.style.setProperty('--emp-card-bg',  '#ffffff')
+    r.style.setProperty('--emp-card-border', s.primaryColor + '33')
+    r.style.setProperty('--emp-white',    '#1a1a2e')
+    r.style.setProperty('--emp-subtitle', '#4b5563')
+    r.style.setProperty('--emp-label',    '#6b7280')
+    document.body.classList.add('theme-light')
+    document.body.classList.remove('theme-dark')
+  } else {
+    r.style.setProperty('--bg',           '#080612')
+    r.style.setProperty('--card',         'rgba(20,10,40,0.75)')
+    r.style.setProperty('--text',         '#f0e6ff')
+    r.style.setProperty('--muted',        '#9d7baa')
+    r.style.setProperty('--emp-bg-main',  '#1A0A2E')
+    r.style.setProperty('--emp-bg-purple','#2D0A4E')
+    r.style.setProperty('--emp-bg-navy',  '#0D0A1A')
+    r.style.setProperty('--emp-card-bg',  '#1E1035')
+    r.style.setProperty('--emp-card-border', '#3D2060')
+    r.style.setProperty('--emp-white',    '#FFFFFF')
+    r.style.setProperty('--emp-subtitle', '#A090C0')
+    r.style.setProperty('--emp-label',    '#8070A0')
+    document.body.classList.add('theme-dark')
+    document.body.classList.remove('theme-light')
+  }
+
   document.body.classList.toggle('compact-mode', s.compactMode)
   document.body.classList.toggle('sidebar-light', !s.sidebarDark)
 }
